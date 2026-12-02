@@ -198,6 +198,37 @@
     .modal { display:none; position:absolute; inset:0; background:rgba(23,19,33,.55); z-index:5; place-items:center; padding:20px; }
     .modal.open { display:grid; } .modal-card { background:white; border-radius:26px; padding:20px; max-width:340px; width:100%; animation:sceneIn .4s var(--spring); }
     .modal-card img { width:100%; height:180px; object-fit:cover; border-radius:16px; background:#f3f4f6; }
+    /* Little World v2 */
+    .house { width:220px; margin:22px 0 8px; cursor:pointer; position:relative; }
+    .house .roof { height:56px; background:linear-gradient(160deg,#a855f7,#7c3aed); clip-path:polygon(50% 0,100% 100%,0 100%); border-radius:8px; }
+    .house-body { height:190px; background:linear-gradient(170deg,#fff7e8,#ffe9f0); border:3px solid rgba(255,255,255,.9); border-radius:0 0 18px 18px; position:relative; overflow:hidden; box-shadow:0 26px 50px rgba(51,35,31,.18); perspective:600px; }
+    .house .window { position:absolute; top:34px; width:34px; height:40px; border-radius:8px; background:linear-gradient(160deg,#ffe9a8,#ffd166); border:3px solid #fff; }
+    .house .window.left{left:22px}.house .window.right{right:22px}
+    .door-panel { position:absolute; left:50%; bottom:0; width:74px; height:128px; margin-left:-37px; background:linear-gradient(165deg,#ffc2d4,#ff5c8a 60%,#d93b68); border:4px solid rgba(255,255,255,.9); border-radius:38px 38px 6px 6px; transform-origin:left center; transition:transform .9s var(--spring); z-index:2; }
+    .door-panel .knob { position:absolute; right:12px; top:60px; width:12px; height:12px; border-radius:50%; background:#fff3b0; box-shadow:0 0 12px rgba(255,243,176,.9); }
+    .door-glow { position:absolute; left:50%; bottom:0; width:74px; height:128px; margin-left:-37px; background:radial-gradient(circle at 50% 40%,#fff6c9,#ffd166); opacity:0; transition:opacity .6s; }
+    .house.open .door-panel { transform:rotateY(-72deg); } .house.open .door-glow { opacity:1; }
+    .house.knocking { animation:knock .18s ease-in-out 4; } @keyframes knock { 0%,100%{transform:translateX(0)} 50%{transform:translateX(3px) rotate(.6deg)} }
+    .knock-bubble { position:absolute; top:-14px; right:-8px; background:#171321; color:white; font-size:12px; font-weight:800; padding:7px 11px; border-radius:999px; animation:fade .3s var(--spring); }
+    .w-door-note { color:#7a5c68; font-size:14px; }
+    .w-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+    .w-progress { display:flex; gap:6px; margin:4px 0 10px; } .w-progress i { flex:1; height:6px; border-radius:999px; background:rgba(23,19,33,.12); transition:background .3s; } .w-progress i.on { background:linear-gradient(90deg,#ff5c8a,#8b5cf6); }
+    .w-hero { border-radius:24px; padding:18px; margin-bottom:14px; color:#33231f; box-shadow:0 16px 36px rgba(51,35,31,.1); }
+    .w-hero h3 { margin:8px 0 6px; } .w-hero p { margin:0; color:#6b5560; }
+    .w-hero.cafe { background:linear-gradient(150deg,#ffe9d6,#ffd9c2); } .w-hero.flowers { background:linear-gradient(150deg,#ffe3ec,#e9e4ff); } .w-hero.teddy-hero { background:linear-gradient(150deg,#f3e2c7,#ffe9d6); } .w-hero.rain { background:linear-gradient(150deg,#dbeafe,#e0e7ff); } .w-hero.train-hero { background:linear-gradient(150deg,#d9f7e3,#e6f4ff); } .w-hero.theatre { background:linear-gradient(150deg,#3b1220,#6d1f33); color:#ffe9ec; } .w-hero.theatre p { color:#f3c6cd; }
+    .mood-card { display:grid; gap:4px; justify-items:start; } .mood-card .cup { font-size:24px; } .mood-card.picked { background:linear-gradient(160deg,#ffe3ec,#e9e4ff); border-color:rgba(255,92,138,.45); }
+    .drink-card { display:flex; gap:14px; align-items:center; border-radius:20px; padding:16px; background:rgba(255,255,255,.75); border:1px solid rgba(23,19,33,.07); line-height:1.55; } .drink-card .cup.big { font-size:38px; } .drink-card p { margin:2px 0 0; }
+    .flower-card { display:grid; gap:4px; justify-items:center; text-align:center; } .flower-svg { width:52px; height:52px; transition:transform .35s var(--spring); } .flower-card:hover .flower-svg { transform:scale(1.12) rotate(8deg); } .flower-card.gathered .flower-svg { transform:scale(1.15); filter:drop-shadow(0 6px 12px rgba(255,92,138,.4)); }
+    .bouquet { border-radius:20px; padding:16px; background:rgba(255,255,255,.7); border:1px dashed rgba(255,92,138,.4); text-align:center; line-height:1.55; } .bouquet-flowers { display:flex; justify-content:center; gap:2px; min-height:40px; } .bouquet-flowers .flower-svg { width:40px; height:40px; animation:fade .35s var(--spring); } .bouquet.wrapped { background:linear-gradient(160deg,#ffe3ec,#fff3d6); border-style:solid; }
+    .teddy-stage { display:grid; justify-items:center; gap:8px; } .teddy-svg { width:190px; max-width:70%; animation:floaty 3.4s ease-in-out infinite; }
+    .speech-bubble { background:white; border-radius:20px; padding:14px 16px; line-height:1.55; box-shadow:0 14px 30px rgba(51,35,31,.1); position:relative; max-width:340px; text-align:center; } .speech-bubble.pop { animation:linePop .4s var(--spring); }
+    .rain-window { height:86px; border-radius:16px; background:linear-gradient(160deg,#1e293b,#475569); border:4px solid rgba(255,255,255,.35); margin-bottom:12px; position:relative; overflow:hidden; } .rain-window:before { content:""; position:absolute; inset:0; background-image:repeating-linear-gradient(105deg,rgba(255,255,255,.22) 0 1px,transparent 1px 11px); animation:rain .6s linear infinite; } .lamp-dot { position:absolute; right:14px; bottom:12px; width:16px; height:16px; border-radius:50%; background:#64748b; } .lamp-on .lamp-dot { background:#ffd166; box-shadow:0 0 22px #ffd166; }
+    .voice-card { margin-top:12px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.25); border-radius:18px; padding:12px; display:grid; gap:8px; } .voice-card audio { width:100%; }
+    .train-track { background:linear-gradient(180deg,transparent 78%,rgba(23,19,33,.18) 78%); border-radius:18px; padding:6px 4px 0; }
+    .carriage { display:grid; grid-template-rows:1fr auto; overflow:hidden; padding:0; color:#33231f; } .carriage img { width:100%; height:52px; object-fit:cover; } .carriage span { font-size:20px; display:grid; place-items:center; height:52px; } .carriage small { font-size:10px; font-weight:800; padding:3px 4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .marquee { display:flex; justify-content:space-between; padding:8px 10px; background:#2a0e18; border-radius:14px 14px 0 0; } .marquee i { width:9px; height:9px; border-radius:50%; background:#ffd166; box-shadow:0 0 10px #ffd166; animation:blink 1.2s ease-in-out infinite alternate; } .marquee i:nth-child(even){animation-delay:.6s} @keyframes blink { from{opacity:.45} to{opacity:1} }
+    .finale-sign { display:grid; justify-items:center; gap:6px; margin-top:16px; text-align:center; } .finale-sign .teddy-svg { width:170px; } .finale-sign p { font-family:var(--serif); font-style:italic; font-size:20px; margin:0; }
+    .w-hug-overlay { position:absolute; inset:0; z-index:6; display:grid; place-items:center; background:rgba(51,35,31,.45); padding:20px; } .w-hug-overlay[hidden]{display:none} .w-hug-card { background:linear-gradient(170deg,#fff7e8,#ffe9f0); border-radius:28px; padding:22px; text-align:center; max-width:320px; animation:sceneIn .45s var(--spring); } .w-hug-card .teddy-svg { width:150px; } .w-hug-card p { font-family:var(--serif); font-style:italic; font-size:20px; }
     @media (max-width:1000px){ .template-card,.builder{grid-template-columns:1fr}.preview-wrap{position:static}.links{display:none}.grid3,.steps{grid-template-columns:1fr}.row{grid-template-columns:1fr}.stage-frame{height:600px}.preview{height:620px} }
     @media (prefers-reduced-motion:reduce){ body::before,.door-art,.teddy,.rain-box:before{animation:none} .u-scene.active,.w-scene.active,.p-stage.active,.p-finale.active,.letter-paper.open{animation:none} *{transition-duration:.01ms !important} }
   </style>
@@ -294,9 +325,10 @@
             <div class="row"><label>Teddy joke<input id="wJoke" placeholder="A joke from the teddy" /></label><label>Teddy compliment<input id="wCompliment" placeholder="A compliment from the teddy" /></label></div>
             <div class="row"><label>Teddy hug line<input id="wHugMsg" placeholder="Hug delivered." /></label><label>Teddy message<input id="wMessage" placeholder="A message the teddy keeps safe." /></label></div>
             <label>Rainy-room hug lines, one per line<textarea id="wHugs" placeholder="This hug is always on standby."></textarea></label>
-            <label>Upload a voice note<input id="wVoiceFile" type="file" accept="audio/*" /><span class="hint" id="wVoiceStatus">No voice note chosen</span></label>
+            <label>Upload a voice note<input id="wVoiceFile" type="file" accept="audio/*" /><span class="hint" id="wVoiceStatus">Plays in the rainy-day room</span></label>
+            <label>Upload a song for the world<input id="wSongFile" type="file" accept="audio/*" /><span class="hint" id="wSongStatus">Optional — plays from the village</span></label>
             <label>Memory train — Title | Date | Caption<textarea id="wMemories" placeholder="First trip | 2026 | Caption here"></textarea></label>
-            <label>Upload train photos / videos<input id="wMediaFile" type="file" accept="image/*,video/*" multiple /><span class="hint" id="wMediaStatus">Photos attach to carriages in order</span></label>
+            <label>Upload train photos / videos<input id="wMediaFile" type="file" accept="image/*,video/*" multiple /><span class="hint" id="wMediaStatus">Each photo becomes a carriage, in order</span></label>
             <label>Theatre letter<textarea id="wLetter" placeholder="Write the letter behind the curtains."></textarea></label>
             <label>Finale sign<input id="wSign" placeholder="You are my favourite part of every little world." /></label>
           </div>
@@ -356,9 +388,9 @@
       { id:'world', name:'Little World', label:'Door · café · flowers · train · theatre', desc:'A pastel tiny world behind a pink door: mood café, flower shop, teddy garden, rainy-day room, memory train and a theatre letter.', useWhen:'Use this when you want playful comfort — long-distance hugs, bad-day surprises, cute exploration, or a world they can wander.', flow:['Starts at a pink door with a teddy knocker','Pick a mood, gather flower reasons, talk to the teddy','Rainy room hug + voice note, memory train photos','Curtains open on the theatre letter'], chips:['Pink door','Mood café','Flowers','Voice note','Memory train'] }
     ];
     const fields = ['recipient','sender','uHeadline','uIntro','uQuestion','uBtnA','uBtnB','uResponse','uTimeline','uNotes','uQuiz','uLetter','uMemories','uFinal','uSecret','pOpening','pLyrics','pPhotos','pWords','pFinale','wDoor','wMoods','wFlowers','wJoke','wCompliment','wHugMsg','wMessage','wHugs','wMemories','wLetter','wSign'];
-    const uploadFields = ['uSongFile','uMediaFile','pSongFile','pMediaFile','wVoiceFile','wMediaFile'];
-    let state = { template:'universe', step:1, media:{ uSong:'', uMedia:[], pSong:'', pMedia:[], wVoice:'', wMedia:[] } };
-    const stepMap = { recipient:1,sender:1,uHeadline:1,uIntro:1,uQuestion:1,uBtnA:1,uBtnB:1,uResponse:1,uTimeline:1,pOpening:1,wDoor:1,uNotes:2,uQuiz:2,uLetter:2,pLyrics:2,pWords:2,wMoods:2,wFlowers:2,wJoke:2,wCompliment:2,wHugMsg:2,wMessage:2,wHugs:2,uSongFile:3,uMediaFile:3,uMemories:3,pSongFile:3,pMediaFile:3,pPhotos:3,wVoiceFile:3,wMediaFile:3,wMemories:3,uFinal:4,uSecret:4,pFinale:4,wLetter:4,wSign:4 };
+    const uploadFields = ['uSongFile','uMediaFile','pSongFile','pMediaFile','wVoiceFile','wSongFile','wMediaFile'];
+    let state = { template:'universe', step:1, media:{ uSong:'', uMedia:[], pSong:'', pMedia:[], wVoice:'', wSong:'', wMedia:[] } };
+    const stepMap = { recipient:1,sender:1,uHeadline:1,uIntro:1,uQuestion:1,uBtnA:1,uBtnB:1,uResponse:1,uTimeline:1,pOpening:1,wDoor:1,uNotes:2,uQuiz:2,uLetter:2,pLyrics:2,pWords:2,wMoods:2,wFlowers:2,wJoke:2,wCompliment:2,wHugMsg:2,wMessage:2,wHugs:2,uSongFile:3,uMediaFile:3,uMemories:3,pSongFile:3,pMediaFile:3,pPhotos:3,wVoiceFile:3,wSongFile:3,wMediaFile:3,wMemories:3,uFinal:4,uSecret:4,pFinale:4,wLetter:4,wSign:4 };
     const stepCopy = [null,{title:'Start with the two names',desc:'We’ll build it slowly, scene by scene. The preview changes as you write.'},{title:'Write the heart of it',desc:'Notes, scenes and the words your person will actually read.'},{title:'Add photos, videos and songs',desc:'Free for now. Upload from your device and watch them appear in the preview.'},{title:'Finish the ending',desc:'Add the final moment, check the preview, then generate the link.'}];
 
     const examples = {
@@ -375,7 +407,8 @@
       data.uMemories=rows(data.uMemories).map((r,i)=>[r[0]||'',r[1]||'',r[2]||'',state.media.uMedia[i]||''].join(' | ')).join('\n');
       const captions=lines(data.pPhotos); const pCount=Math.max(captions.length,state.media.pMedia.length);
       data.pPhotos=Array.from({length:pCount},(_,i)=>`${state.media.pMedia[i]||''} | ${captions[i]||''}`).join('\n');
-      data.wMemories=rows(data.wMemories).map((r,i)=>[state.media.wMedia[i]||'',r[0]||'',r[1]||'',r[2]||''].join(' | ')).join('\n');
+      const wRows=rows(data.wMemories); const wCount=Math.max(wRows.length,state.media.wMedia.length);
+      data.wMemories=Array.from({length:wCount},(_,i)=>{ const r=wRows[i]||[]; return [state.media.wMedia[i]||'',r[0]||('Memory '+(i+1)),r[1]||'',r[2]||''].join(' | '); }).join('\n');
       return data;
     }
     function applyData(data){ state.template=data.template||'universe'; fields.forEach(id=>{ if(data[id]!==undefined) $(id).value=data[id]; }); updateFormGroups(); renderCards(); renderPreview(); }
@@ -458,43 +491,80 @@
       renderAt(0);
     }
 
+    function teddySvg(signText){
+      const sign = signText ? `<g><rect x="38" y="196" width="144" height="58" rx="10" fill="#fffdf7" stroke="#a9714b" stroke-width="4"/><text x="110" y="222" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="15" fill="#a03d58">${esc(signText.length>34?signText.slice(0,34)+'…':signText)}</text></g>` : '';
+      return `<svg class="teddy-svg" viewBox="0 0 220 270" aria-hidden="true"><circle cx="62" cy="52" r="26" fill="#b07a4f"/><circle cx="158" cy="52" r="26" fill="#b07a4f"/><circle cx="62" cy="52" r="13" fill="#e8c39a"/><circle cx="158" cy="52" r="13" fill="#e8c39a"/><ellipse cx="110" cy="86" rx="56" ry="48" fill="#c98d5f"/><ellipse cx="110" cy="104" rx="26" ry="19" fill="#f3ddc0"/><circle cx="90" cy="80" r="5" fill="#33231f"/><circle cx="130" cy="80" r="5" fill="#33231f"/><ellipse cx="110" cy="98" rx="8" ry="6" fill="#7a4a2b"/><path d="M110 104 q0 8 -8 9 M110 104 q0 8 8 9" stroke="#7a4a2b" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="74" cy="96" r="8" fill="#f6a8bc" opacity=".65"/><circle cx="146" cy="96" r="8" fill="#f6a8bc" opacity=".65"/><ellipse cx="110" cy="172" rx="52" ry="48" fill="#c98d5f"/><ellipse cx="110" cy="180" rx="30" ry="30" fill="#f3ddc0"/><path d="M60 150 q-24 10 -20 36" stroke="#b07a4f" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M160 150 q24 10 20 36" stroke="#b07a4f" stroke-width="22" fill="none" stroke-linecap="round"/><ellipse cx="76" cy="224" rx="20" ry="13" fill="#b07a4f"/><ellipse cx="144" cy="224" rx="20" ry="13" fill="#b07a4f"/>${sign}</svg>`;
+    }
+    function flowerSvg(color){
+      const petals=[0,60,120,180,240,300].map(a=>`<ellipse cx="30" cy="16" rx="8" ry="13" fill="${color}" transform="rotate(${a} 30 30)"/>`).join('');
+      return `<svg class="flower-svg" viewBox="0 0 60 60" aria-hidden="true">${petals}<circle cx="30" cy="30" r="8" fill="#ffd166"/></svg>`;
+    }
     function worldHtml(data){
       const recipient=val(data,'recipient','Your person'), sender=val(data,'sender','Your name');
       const moods=rows(data.wMoods||'Happy | Sunshine tea | Your café message here').slice(0,6);
       const flowers=rows(data.wFlowers||'Rose | Your reason here').slice(0,6);
-      const memories=rows(data.wMemories||' | Your memory title | Date | Your caption here').slice(0,5);
+      const memories=rows(data.wMemories||' | Your memory title | Date | Your caption here').slice(0,6);
+      const flowerColors=['#ff8fab','#c4a8ff','#ffd166','#8fe3ae','#8fb6ff','#ffb86b'];
+      const stops=['Café','Flowers','Teddy','Rainy Room','Train','Theatre'];
       return `<div class="tpl tpl-world" data-template-root="world">
-        <div class="w-door" data-w-door><span class="sticker">♡ for ${recipient}</span><h3>${val(data,'wDoor','Someone made a tiny world just for you.')}</h3><div class="door-art" aria-hidden="true"></div><p>Biscuit the teddy is knocking from inside.</p><div class="scene-nav"><button class="tpl-btn rose" type="button" data-w-enter>Step inside the little world</button></div></div>
-        <div class="w-village" data-w-village>
-          <p class="kicker">Little World · for ${recipient}</p><h3 style="font-size:34px">Choose a stop</h3>
-          <div class="w-nav">${['Café','Flowers','Teddy','Rainy Room','Train','Theatre'].map((n,i)=>`<button type="button" data-w-nav="${i}" class="${i===0?'on':''}">${n}</button>`).join('')}</div>
-          <section class="w-scene active"><p class="kicker">Stop One · The Mood Café</p><h3 style="font-size:32px">A little café that brews feelings</h3><p>How are you feeling, ${recipient}?</p><div class="w-grid">${moods.map((m,i)=>`<button class="w-card" type="button" data-w-mood="${i}"><strong>${esc(m[0]||'Mood')}</strong><br>${esc(m[1]||'Drink')}</button>`).join('')}</div><div class="output" data-w-drink style="background:rgba(255,255,255,.65);border-color:rgba(23,19,33,.08)">Pick a mood — every drink comes with a message from ${sender}.</div></section>
-          <section class="w-scene"><p class="kicker">Stop Two · The Flower Shop</p><h3 style="font-size:32px">Every flower is a reason</h3><div class="w-grid">${flowers.map((f,i)=>`<button class="w-card" type="button" data-w-flower="${i}"><strong>${esc(f[0]||('Flower '+(i+1)))}</strong><br>Tap to unfold</button>`).join('')}</div><div class="output" data-w-flower-output style="background:rgba(255,255,255,.65);border-color:rgba(23,19,33,.08)">0 of ${flowers.length} reasons gathered</div><div class="scene-nav"><button class="tpl-btn rose" type="button" data-w-wrap>Wrap my bouquet</button></div></section>
-          <section class="w-scene"><p class="kicker">Stop Three · Teddy’s Garden</p><h3 style="font-size:32px">Meet Biscuit, the little teddy</h3><div class="teddy">🧸</div><div class="output" data-w-teddy style="background:rgba(255,255,255,.65);border-color:rgba(23,19,33,.08)">Biscuit says — Oh! You’re here! I practised my bow all morning.</div><div class="scene-nav"><button class="tpl-btn ghost" type="button" data-w-ted="joke">Tell me a joke</button><button class="tpl-btn ghost" type="button" data-w-ted="compliment">Compliment me</button><button class="tpl-btn ghost" type="button" data-w-ted="hug">Hug me</button><button class="tpl-btn ghost" type="button" data-w-ted="message">A message from ${sender}</button></div></section>
-          <section class="w-scene"><p class="kicker">Stop Four · The Rainy-Day Room</p><h3 style="font-size:32px">For grey days and heavy hearts</h3><div class="rain-box" data-w-rain><p>A warm lamp, a soft blanket, rain on the window — and a hug on standby.</p><div class="scene-nav"><button class="tpl-btn" type="button" data-w-lamp>Tap the lamp</button><button class="tpl-btn rose" type="button" data-w-hug>I need a hug</button></div><div class="output" data-w-hug-output>A voice note is kept safe here.</div>${data.wVoice?`<audio controls src="${esc(data.wVoice)}" style="width:100%;margin-top:10px"></audio>`:''}</div></section>
-          <section class="w-scene"><p class="kicker">Stop Five · The Memory Train</p><h3 style="font-size:32px">All aboard the Little Moments Line</h3><p>Tap a carriage to peek inside.</p><div class="train">${memories.map((m,i)=>`<button class="carriage" type="button" data-w-memory="${i}">${i+1}</button>`).join('')}</div><div class="output" data-w-memory-output style="background:rgba(255,255,255,.65);border-color:rgba(23,19,33,.08)">Good memories shouldn’t be rushed.</div></section>
-          <section class="w-scene"><p class="kicker">Final Stop · The Little Theatre</p><h3 style="font-size:32px">One last performance</h3><div class="curtains" data-w-curtains><div class="curtain-letter">${val(data,'wLetter','Your theatre letter will appear here.').replace(/\n/g,'<br>')}</div><div class="curtain left"></div><div class="curtain right"></div></div><div class="scene-nav"><button class="tpl-btn rose" type="button" data-w-open-curtains>Open the curtains</button><button class="tpl-btn ghost" type="button" data-w-finale>One last thing…</button></div><div class="output" data-w-sign hidden style="background:rgba(255,255,255,.65);border-color:rgba(23,19,33,.08)">🧸 ${val(data,'wSign','You are my favourite part of every little world.')}</div></section>
+        <div class="w-door" data-w-door>
+          <span class="sticker">♡ for ${recipient}</span>
+          <h3>${val(data,'wDoor','Someone made a tiny world just for you.')}</h3>
+          <div class="house" data-w-house role="button" tabindex="0" aria-label="Knock on the door">
+            <div class="roof"></div>
+            <div class="house-body">
+              <div class="window left"></div><div class="window right"></div>
+              <div class="door-panel"><span class="knob"></span></div>
+              <div class="door-glow"></div>
+            </div>
+            <div class="knock-bubble" data-w-tok hidden>tok tok…</div>
+          </div>
+          <p class="w-door-note">Biscuit the teddy is knocking from inside. Tap the door.</p>
+          <div class="scene-nav"><button class="tpl-btn rose" type="button" data-w-enter>Step inside the little world</button></div>
         </div>
+        <div class="w-village" data-w-village>
+          <div class="w-head"><div><p class="kicker">Little World · for ${recipient}</p><h3 style="font-size:34px">Choose a stop</h3></div>${data.wSong?`<button class="tpl-btn ghost" type="button" data-w-song>♪ Song</button>`:''}</div>
+          <div class="w-progress" data-w-progress>${stops.map(()=>'<i></i>').join('')}</div>
+          <div class="w-nav">${stops.map((n,i)=>`<button type="button" data-w-nav="${i}" class="${i===0?'on':''}">${n}</button>`).join('')}</div>
+          <section class="w-scene active"><div class="w-hero cafe"><span class="sticker">Stop one</span><h3 style="font-size:32px">The Mood Café</h3><p>A little café that brews feelings. How are you feeling, ${recipient}?</p></div><div class="w-grid">${moods.map((m,i)=>`<button class="w-card mood-card" type="button" data-w-mood="${i}"><span class="cup">☕</span><strong>${esc(m[0]||'Mood')}</strong><span>${esc(m[1]||'Drink')}</span></button>`).join('')}</div><div class="drink-card" data-w-drink>Pick a mood — every drink comes with a message from ${sender}.</div></section>
+          <section class="w-scene"><div class="w-hero flowers"><span class="sticker">Stop two</span><h3 style="font-size:32px">The Flower Shop</h3><p>Every flower is a reason. Gather the ones that feel true.</p></div><div class="w-grid">${flowers.map((f,i)=>`<button class="w-card flower-card" type="button" data-w-flower="${i}">${flowerSvg(flowerColors[i%flowerColors.length])}<strong>${esc(f[0]||('Flower '+(i+1)))}</strong><span>Tap to unfold</span></button>`).join('')}</div><div class="bouquet" data-w-bouquet><div class="bouquet-flowers" data-w-bouquet-flowers></div><div data-w-flower-output>0 of ${flowers.length} reasons gathered</div></div><div class="scene-nav"><button class="tpl-btn rose" type="button" data-w-wrap>Wrap my bouquet 🎀</button></div></section>
+          <section class="w-scene"><div class="w-hero teddy-hero"><span class="sticker">Stop three</span><h3 style="font-size:32px">Teddy’s Garden</h3></div><div class="teddy-stage">${teddySvg('')}<div class="speech-bubble" data-w-teddy>Biscuit says — Oh! You’re here! I practised my bow all morning.</div></div><div class="scene-nav"><button class="tpl-btn ghost" type="button" data-w-ted="joke">Tell me a joke</button><button class="tpl-btn ghost" type="button" data-w-ted="compliment">Compliment me</button><button class="tpl-btn ghost" type="button" data-w-ted="hug">Hug me</button><button class="tpl-btn ghost" type="button" data-w-ted="message">A message from ${sender}</button></div></section>
+          <section class="w-scene"><div class="w-hero rain"><span class="sticker">Stop four</span><h3 style="font-size:32px">The Rainy-Day Room</h3><p>For grey days and heavy hearts.</p></div><div class="rain-box" data-w-rain><div class="rain-window"><span class="lamp-dot"></span></div><p>A warm lamp, a soft blanket, rain on the window — and a hug on standby.</p><div class="scene-nav"><button class="tpl-btn" type="button" data-w-lamp>Tap the lamp</button><button class="tpl-btn rose" type="button" data-w-hug>I need a hug</button></div><div class="output" data-w-hug-output>A voice note is kept safe here.</div>${data.wVoice?`<div class="voice-card"><span>🎙 A voice note from ${sender}</span><audio controls src="${esc(data.wVoice)}"></audio></div>`:''}</div></section>
+          <section class="w-scene"><div class="w-hero train-hero"><span class="sticker">Stop five</span><h3 style="font-size:32px">The Memory Train</h3><p>All aboard the Little Moments Line. Tap a carriage to peek inside.</p></div><div class="train-track"><div class="train">${memories.map((m,i)=>`<button class="carriage" type="button" data-w-memory="${i}">${m[0]&&!isVideo(m[0])?`<img src="${esc(m[0])}" alt="">`:`<span>${i+1}</span>`}<small>${esc(m[1]||('Memory '+(i+1)))}</small></button>`).join('')}</div></div><div class="output" data-w-memory-output style="background:rgba(255,255,255,.65);border-color:rgba(23,19,33,.08)">Good memories shouldn’t be rushed.</div></section>
+          <section class="w-scene"><div class="w-hero theatre"><span class="sticker">Final stop</span><h3 style="font-size:32px">The Little Theatre</h3><p>One last performance, just for you.</p></div><div class="marquee">${'<i></i>'.repeat(9)}</div><div class="curtains" data-w-curtains><div class="curtain-letter">${val(data,'wLetter','Your theatre letter will appear here.').replace(/\n/g,'<br>')}</div><div class="curtain left"></div><div class="curtain right"></div></div><div class="scene-nav"><button class="tpl-btn rose" type="button" data-w-open-curtains>Open the curtains</button><button class="tpl-btn ghost" type="button" data-w-finale>One last thing…</button></div><div class="finale-sign" data-w-sign hidden>${teddySvg(data.wSign||'You are my favourite part of every little world.')}<p>${val(data,'wSign','You are my favourite part of every little world.')}</p></div></section>
+        </div>
+        <div class="w-hug-overlay" data-w-hug-overlay hidden><div class="w-hug-card">${teddySvg('')}<p data-w-hug-text>This hug is always on standby.</p><button class="tpl-btn rose" type="button" data-w-hug-close>Stay a little longer</button></div></div>
         <div class="modal" data-w-modal><div class="modal-card"><div data-w-modal-photo></div><h3 data-w-modal-title style="font-size:24px"></h3><p data-w-modal-date></p><p data-w-modal-cap></p><button class="tpl-btn rose" type="button" data-w-modal-close>Back to the platform</button></div></div>
+        ${data.wSong?`<audio data-w-audio src="${esc(data.wSong)}" loop></audio>`:''}
         <script type="application/json" data-w-data>${JSON.stringify({moods,flowers,memories,hugs:lines(data.wHugs||'This hug is always on standby.'),ted:{joke:data.wJoke||'Biscuit practised his bow all morning.',compliment:data.wCompliment||'Biscuit says you are the best part of this village.',hug:data.wHugMsg||'Hug delivered.',message:data.wMessage||'A message is kept safe here.'}}).replace(/</g,'\\u003c')}<\/script>
       </div>`;
     }
     function wireWorld(root){
       const data=JSON.parse(root.querySelector('[data-w-data]').textContent);
-      root.querySelector('[data-w-enter]').addEventListener('click',()=>{ root.querySelector('[data-w-door]').style.display='none'; root.querySelector('[data-w-village]').classList.add('active'); });
-      const scenes=[...root.querySelectorAll('.w-scene')], nav=[...root.querySelectorAll('[data-w-nav]')];
-      nav.forEach(b=>b.addEventListener('click',()=>{ const i=Number(b.dataset.wNav); scenes.forEach((s,j)=>s.classList.toggle('active',j===i)); nav.forEach((n,j)=>n.classList.toggle('on',j===i)); }));
-      root.querySelectorAll('[data-w-mood]').forEach(b=>b.addEventListener('click',()=>{ const m=data.moods[Number(b.dataset.wMood)]; root.querySelector('[data-w-drink]').innerHTML=`<strong>${esc(m[1]||'Your drink')}</strong><br>${esc(m[2]||'Your café message here')}`; }));
+      const house=root.querySelector('[data-w-house]');
+      const knock=()=>{ if(house.classList.contains('open')) return; house.classList.add('knocking'); root.querySelector('[data-w-tok]').hidden=false; setTimeout(()=>{ house.classList.remove('knocking'); house.classList.add('open'); },750); };
+      house?.addEventListener('click',knock);
+      root.querySelector('[data-w-enter]').addEventListener('click',()=>{ root.querySelector('[data-w-door]').style.display='none'; root.querySelector('[data-w-village]').classList.add('active'); root.closest('.stage-frame,.preview')?.scrollTo({top:0,behavior:'smooth'}); });
+      const scenes=[...root.querySelectorAll('.w-scene')], nav=[...root.querySelectorAll('[data-w-nav]')], prog=[...root.querySelectorAll('[data-w-progress] i')];
+      const visited=new Set([0]);
+      const markVisited=()=>prog.forEach((d,i)=>d.classList.toggle('on',visited.has(i)));
+      nav.forEach(b=>b.addEventListener('click',()=>{ const i=Number(b.dataset.wNav); visited.add(i); markVisited(); scenes.forEach((s,j)=>s.classList.toggle('active',j===i)); nav.forEach((n,j)=>n.classList.toggle('on',j===i)); root.closest('.stage-frame,.preview')?.scrollTo({top:0,behavior:'smooth'}); }));
+      markVisited();
+      root.querySelectorAll('[data-w-mood]').forEach(b=>b.addEventListener('click',()=>{ const m=data.moods[Number(b.dataset.wMood)]; root.querySelectorAll('[data-w-mood]').forEach(x=>x.classList.toggle('picked',x===b)); root.querySelector('[data-w-drink]').innerHTML=`<span class="cup big">☕</span><div><strong>${esc(m[1]||'Your drink')}</strong><p>${esc(m[2]||'Your café message here')}</p></div>`; }));
       const gathered=new Set();
-      root.querySelectorAll('[data-w-flower]').forEach(b=>b.addEventListener('click',()=>{ const i=Number(b.dataset.wFlower); gathered.has(i)?gathered.delete(i):gathered.add(i); b.classList.toggle('gathered',gathered.has(i)); const f=data.flowers[i]; root.querySelector('[data-w-flower-output]').innerHTML=`<strong>${esc(f[0]||'Flower')}</strong> — ${esc(f[1]||'Your reason here')}<br>${gathered.size} of ${data.flowers.length} reasons gathered`; }));
-      root.querySelector('[data-w-wrap]')?.addEventListener('click',()=>{ root.querySelector('[data-w-flower-output]').textContent=gathered.size?`Bouquet wrapped with ${gathered.size} reason${gathered.size>1?'s':''}.`:'Pick at least one flower first.'; });
-      root.querySelectorAll('[data-w-ted]').forEach(b=>b.addEventListener('click',()=>root.querySelector('[data-w-teddy]').textContent=data.ted[b.dataset.wTed]));
+      const renderBouquet=()=>{ root.querySelector('[data-w-bouquet-flowers]').innerHTML=[...gathered].map(i=>flowerSvg(['#ff8fab','#c4a8ff','#ffd166','#8fe3ae','#8fb6ff','#ffb86b'][i%6])).join(''); };
+      root.querySelectorAll('[data-w-flower]').forEach(b=>b.addEventListener('click',()=>{ const i=Number(b.dataset.wFlower); gathered.has(i)?gathered.delete(i):gathered.add(i); b.classList.toggle('gathered',gathered.has(i)); renderBouquet(); const f=data.flowers[i]; root.querySelector('[data-w-flower-output]').innerHTML=`<strong>${esc(f[0]||'Flower')}</strong> — ${esc(f[1]||'Your reason here')}<br>${gathered.size} of ${data.flowers.length} reasons gathered`; }));
+      root.querySelector('[data-w-wrap]')?.addEventListener('click',()=>{ root.querySelector('[data-w-bouquet]').classList.toggle('wrapped',gathered.size>0); root.querySelector('[data-w-flower-output]').textContent=gathered.size?`Bouquet wrapped with ${gathered.size} reason${gathered.size>1?'s':''}. It smells like being loved.`:'Pick at least one flower first.'; });
+      root.querySelectorAll('[data-w-ted]').forEach(b=>b.addEventListener('click',()=>{ const out=root.querySelector('[data-w-teddy]'); out.textContent=data.ted[b.dataset.wTed]; out.classList.remove('pop'); void out.offsetWidth; out.classList.add('pop'); }));
       root.querySelector('[data-w-lamp]')?.addEventListener('click',()=>root.querySelector('[data-w-rain]').classList.toggle('lamp-on'));
-      let hugIndex=0; root.querySelector('[data-w-hug]')?.addEventListener('click',()=>{ root.querySelector('[data-w-hug-output]').textContent=data.hugs[hugIndex%data.hugs.length]; hugIndex++; });
-      root.querySelectorAll('[data-w-memory]').forEach(b=>b.addEventListener('click',()=>{ const m=data.memories[Number(b.dataset.wMemory)]; root.querySelector('[data-w-memory-output]').innerHTML=`<strong>${esc(m[1]||'Memory')}</strong> — ${esc(m[3]||'Your caption here')}`; const modal=root.querySelector('[data-w-modal]'); root.querySelector('[data-w-modal-photo]').innerHTML=m[0]?`<div style="height:180px">${mediaHtml(m[0],'Memory photo or video')}</div>`:'<div class="p-photo">Your photo or video here</div>'; root.querySelector('[data-w-modal-title]').textContent=m[1]||'Memory'; root.querySelector('[data-w-modal-date]').textContent=m[2]||''; root.querySelector('[data-w-modal-cap]').textContent=m[3]||''; modal.classList.add('open'); }));
+      let hugIndex=0;
+      root.querySelector('[data-w-hug]')?.addEventListener('click',()=>{ const line=data.hugs[hugIndex%data.hugs.length]; hugIndex++; root.querySelector('[data-w-hug-output]').textContent=line; root.querySelector('[data-w-hug-text]').textContent=line; root.querySelector('[data-w-hug-overlay]').hidden=false; });
+      root.querySelector('[data-w-hug-close]')?.addEventListener('click',()=>root.querySelector('[data-w-hug-overlay]').hidden=true);
+      root.querySelectorAll('[data-w-memory]').forEach(b=>b.addEventListener('click',()=>{ const m=data.memories[Number(b.dataset.wMemory)]; root.querySelector('[data-w-memory-output]').innerHTML=`<strong>${esc(m[1]||'Memory')}</strong> — ${esc(m[3]||'Your caption here')}`; const modal=root.querySelector('[data-w-modal]'); root.querySelector('[data-w-modal-photo]').innerHTML=m[0]?`<div style="height:190px">${mediaHtml(m[0],'Memory photo or video')}</div>`:'<div class="p-photo">Your photo or video here</div>'; root.querySelector('[data-w-modal-title]').textContent=m[1]||'Memory'; root.querySelector('[data-w-modal-date]').textContent=m[2]||''; root.querySelector('[data-w-modal-cap]').textContent=m[3]||''; modal.classList.add('open'); }));
       root.querySelector('[data-w-modal-close]')?.addEventListener('click',()=>root.querySelector('[data-w-modal]').classList.remove('open'));
       root.querySelector('[data-w-open-curtains]')?.addEventListener('click',()=>root.querySelector('[data-w-curtains]').classList.add('open'));
-      root.querySelector('[data-w-finale]')?.addEventListener('click',()=>root.querySelector('[data-w-sign]').hidden=false);
+      root.querySelector('[data-w-finale]')?.addEventListener('click',()=>{ root.querySelector('[data-w-sign]').hidden=false; root.querySelector('[data-w-sign]').scrollIntoView({behavior:'smooth',block:'center'}); });
+      root.querySelector('[data-w-song]')?.addEventListener('click',e=>{ const audio=root.querySelector('[data-w-audio]'); if(!audio) return; if(audio.paused){ audio.play().catch(()=>{}); e.currentTarget.textContent='♪ Playing'; } else { audio.pause(); e.currentTarget.textContent='♪ Song'; } });
     }
 
     function renderTemplate(data){ if(data.template==='proposal') return proposalHtml(data); if(data.template==='world') return worldHtml(data); return universeHtml(data); }
@@ -564,6 +634,7 @@
     setupUpload('pSongFile','pSong','pSongStatus',false);
     setupUpload('pMediaFile','pMedia','pMediaStatus',true);
     setupUpload('wVoiceFile','wVoice','wVoiceStatus',false);
+    setupUpload('wSongFile','wSong','wSongStatus',false);
     setupUpload('wMediaFile','wMedia','wMediaStatus',true);
     fields.forEach(id=>$(id).addEventListener('input',renderPreview));
     $('generateBtn').addEventListener('click',generateLink);
