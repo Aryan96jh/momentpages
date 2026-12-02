@@ -239,6 +239,11 @@ const server = http.createServer((req, res) => {
     return sendFile(res, file);
   }
 
+  // Google Search Console ownership verification file
+  if (pathname === '/googleeafef2c40c158785.html') {
+    return send(res, 200, 'google-site-verification: googleeafef2c40c158785.html', 'text/html; charset=utf-8');
+  }
+
   const baseUrl = `https://${req.headers.host || 'yapfi.tech'}`;
 
   // robots.txt + sitemap.xml for search engines
