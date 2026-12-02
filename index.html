@@ -744,7 +744,7 @@
       }
       const viewMatch=location.hash.match(/^#\/view\/(.+)$/);
       if(viewMatch){ try{ const data=decodeState(viewMatch[1]); document.body.classList.add('recipient-mode'); document.body.classList.remove('builder-page'); applyData(data); $('preview').innerHTML=renderTemplate(data); wireTemplate($('preview')); return; }catch(e){ console.warn(e); } }
-      const buildMatch=location.hash.match(/^#\/build\/(universe|proposal|world)$/);
+      const buildMatch=location.hash.match(/^#\/build\/(universe|proposal|world|christmas)$/);
       if(buildMatch){ openBuilder(buildMatch[1]); return; }
       document.body.classList.remove('recipient-mode','builder-page');
       const occasionTemplates={'/digital-love-letter':'universe','/proposal-website':'proposal','/christmas-gift-website':'christmas','/birthday-surprise-website':'universe','/anniversary-gift':'universe'};
