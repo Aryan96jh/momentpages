@@ -231,6 +231,26 @@
     .marquee { display:flex; justify-content:space-between; padding:8px 10px; background:#2a0e18; border-radius:14px 14px 0 0; } .marquee i { width:9px; height:9px; border-radius:50%; background:#ffd166; box-shadow:0 0 10px #ffd166; animation:blink 1.2s ease-in-out infinite alternate; } .marquee i:nth-child(even){animation-delay:.6s} @keyframes blink { from{opacity:.45} to{opacity:1} }
     .finale-sign { display:grid; justify-items:center; gap:6px; margin-top:16px; text-align:center; } .finale-sign .teddy-svg { width:170px; } .finale-sign p { font-family:var(--serif); font-style:italic; font-size:20px; margin:0; }
     .w-hug-overlay { position:absolute; inset:0; z-index:6; display:grid; place-items:center; background:rgba(51,35,31,.45); padding:20px; } .w-hug-overlay[hidden]{display:none} .w-hug-card { background:linear-gradient(170deg,#fff7e8,#ffe9f0); border-radius:28px; padding:22px; text-align:center; max-width:320px; animation:sceneIn .45s var(--spring); } .w-hug-card .teddy-svg { width:150px; } .w-hug-card p { font-family:var(--serif); font-style:italic; font-size:20px; }
+    /* Christmas template */
+    .tpl-christmas { background:radial-gradient(520px 300px at 50% -8%,rgba(255,209,102,.28),transparent 60%),linear-gradient(175deg,#0b2e1f,#123f2a 55%,#3b1220); color:#fff7e8; }
+    .tpl-christmas:before { content:""; position:absolute; inset:0; pointer-events:none; background-image:radial-gradient(rgba(255,255,255,.75) 1px,transparent 1.6px),radial-gradient(rgba(255,255,255,.5) 1px,transparent 1.4px); background-size:90px 90px,140px 140px; background-position:0 0,40px 60px; opacity:.5; }
+    .c-scene { display:none; position:relative; } .c-scene.active { display:block; animation:sceneIn .55s var(--spring); }
+    .tpl-christmas .output { background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.16); color:#ffe9ec; }
+    .tpl-christmas .kicker { color:#ffd166; }
+    .c-tree-wrap { display:grid; place-items:center; margin:10px 0 4px; } .tree-svg { width:250px; max-width:80%; filter:drop-shadow(0 18px 34px rgba(0,0,0,.35)); }
+    .tree-orn { opacity:.28; transition:opacity .35s; } .tree-orn.lit { opacity:1; filter:drop-shadow(0 0 7px rgba(255,209,102,.85)); }
+    .c-orn-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:14px 0; }
+    .c-orn { border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.08); color:#fff7e8; border-radius:18px; padding:14px 10px; display:grid; justify-items:center; gap:7px; cursor:pointer; font:inherit; transition:transform .3s var(--spring),background .3s; }
+    .c-orn span { width:26px; height:26px; border-radius:50%; background:var(--orn); box-shadow:inset -5px -6px 0 rgba(0,0,0,.18); }
+    .c-orn.hung { background:rgba(255,209,102,.16); border-color:rgba(255,209,102,.5); } .c-orn.hung span { box-shadow:0 0 14px var(--orn); }
+    .c-gift-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:14px 0; }
+    .c-gift { border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.08); color:#fff7e8; border-radius:18px; padding:16px 10px; display:grid; justify-items:center; gap:6px; cursor:pointer; font:inherit; text-align:center; line-height:1.45; transition:transform .3s var(--spring),background .3s; }
+    .c-gift-box { font-size:34px; } .c-gift.opened { background:linear-gradient(160deg,rgba(255,92,138,.24),rgba(255,209,102,.18)); border-color:rgba(255,209,102,.5); }
+    .c-globe { width:230px; height:230px; margin:16px auto 6px; border-radius:50%; border:5px solid rgba(255,255,255,.55); overflow:hidden; background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.35),rgba(143,182,255,.16)); box-shadow:0 24px 48px rgba(0,0,0,.32),inset 0 0 34px rgba(255,255,255,.22); }
+    .c-globe-photo { width:100%; height:100%; display:grid; place-items:center; color:#e8f2ff; font-size:14px; padding:16px; text-align:center; } .c-globe-photo img,.c-globe-photo video { border-radius:0 !important; }
+    .c-caption { text-align:center; font-family:var(--serif); font-style:italic; font-size:19px; }
+    .c-sign { font-family:var(--serif); font-style:italic; font-size:23px; text-align:center; color:#ffd9a8; }
+    .tpl-christmas .letter-paper { background:linear-gradient(170deg,#fffdf4,#fff3d6); }
     @media (max-width:1000px){ .template-card,.builder{grid-template-columns:1fr}.preview-wrap{position:static}.links{display:none}.grid3,.steps{grid-template-columns:1fr}.row{grid-template-columns:1fr}.stage-frame{height:600px}.preview{height:620px} }
     @media (prefers-reduced-motion:reduce){ body::before,.door-art,.teddy,.rain-box:before{animation:none} .u-scene.active,.w-scene.active,.p-stage.active,.p-finale.active,.letter-paper.open{animation:none} *{transition-duration:.01ms !important} }
   </style>
@@ -260,6 +280,7 @@
       <div class="occasion-grid">
         <article class="card occasion-card"><p class="kicker">Digital love letter</p><h3>Love Letter Website</h3><p>A starry letter with notes, a quiz, memory stars and a final secret — made for anniversaries and quiet confessions.</p><a class="btn rose" href="#/build/universe" style="text-decoration:none">Make a love letter</a></article>
         <article class="card occasion-card"><p class="kicker">Proposal website</p><h3>Proposal Film</h3><p>Your song becomes a film, line by line, until the music ends and your words begin.</p><a class="btn rose" href="#/build/proposal" style="text-decoration:none">Make a proposal</a></article>
+        <article class="card occasion-card"><p class="kicker">Christmas gift website</p><h3>Christmas Surprise</h3><p>A snowy tree to decorate, gifts to unwrap, snow-globe memories and a letter by the fire — sent by one link.</p><a class="btn rose" href="#/build/christmas" style="text-decoration:none">Make a Christmas surprise</a></article>
         <article class="card occasion-card"><p class="kicker">Long-distance gift</p><h3>Little World</h3><p>A tiny world with a café, flowers, a teddy, a rainy-day hug and a memory train — for comfort from far away.</p><a class="btn rose" href="#/build/world" style="text-decoration:none">Make a little world</a></article>
       </div>
     </section>
@@ -335,6 +356,18 @@
             <label>Finale sign<input id="wSign" placeholder="You are my favourite part of every little world." /></label>
           </div>
 
+          <div class="field-group" id="group-christmas">
+            <label>Opening headline<input id="cHeadline" placeholder="Merry Christmas, ..." /></label>
+            <label>Opening lines<textarea id="cIntro" placeholder="Someone wrapped a little Christmas just for you."></textarea></label>
+            <label>Tree wishes — Name | Wish<textarea id="cOrnaments" placeholder="Warmth | May your winter be gentle."></textarea></label>
+            <label>Gifts — Title | Message<textarea id="cGifts" placeholder="Gift one | A message wrapped inside"></textarea></label>
+            <label>Upload a Christmas song<input id="cSongFile" type="file" accept="audio/*" /><span class="hint" id="cSongStatus">Optional — plays from the opening</span></label>
+            <label>Snow-globe captions, one per line<textarea id="cCaptions" placeholder="Our first snow day"></textarea></label>
+            <label>Upload snow-globe photos / videos<input id="cMediaFile" type="file" accept="image/*,video/*" multiple /><span class="hint" id="cMediaStatus">Add as many as you like</span></label>
+            <label>Christmas letter<textarea id="cLetter" placeholder="Write the letter by the fire."></textarea></label>
+            <label>Finale line<input id="cSign" placeholder="You are my favourite part of every Christmas." /></label>
+          </div>
+
           <div class="step-nav">
             <button class="btn ghost" type="button" id="stepBack">Back</button>
             <button class="btn rose" type="button" id="stepNext">Next step</button>
@@ -387,29 +420,33 @@
     const templates = [
       { id:'universe', name:'A Little Universe', label:'Scenes · notes · quiz · letter', desc:'A scene-by-scene starry journey: welcome, a playful question, tap-the-sky constellation, six notes, a biased quiz, a letter, memory stars and a final secret.', useWhen:'Use this when you want a soft emotional journey — birthday, anniversary, apology, long-distance, or “I was thinking of you.”', flow:['Opens on a starry stage with progress, music and replay','Tap the sky to draw a heart constellation','Open six notes, answer a 3-question quiz, read the letter','Tap memory stars, then reveal the final secret'], chips:['8 scenes','6 notes','Quiz','Letter','Memory stars'] },
       { id:'proposal', name:'Lyric Film Proposal', label:'Song · timed lines · finale speech', desc:'A cinematic lyric-film: press play, lines arrive with the song, photos appear at their moments, then the music ends and your speech begins.', useWhen:'Use this when there is one big moment — proposing, confessing, or making a song carry the whole story.', flow:['Opens with “press play” and a sound-on note','Lines, moods and photos change with the song','Player controls, seek bar and skip-to-end','Finale speech appears after the song'], chips:['Timed lines','Photo cues','Player','Finale speech'] },
-      { id:'world', name:'Little World', label:'Door · café · flowers · train · theatre', desc:'A pastel tiny world behind a pink door: mood café, flower shop, teddy garden, rainy-day room, memory train and a theatre letter.', useWhen:'Use this when you want playful comfort — long-distance hugs, bad-day surprises, cute exploration, or a world they can wander.', flow:['Starts at a pink door with a teddy knocker','Pick a mood, gather flower reasons, talk to the teddy','Rainy room hug + voice note, memory train photos','Curtains open on the theatre letter'], chips:['Pink door','Mood café','Flowers','Voice note','Memory train'] }
+      { id:'world', name:'Little World', label:'Door · café · flowers · train · theatre', desc:'A pastel tiny world behind a pink door: mood café, flower shop, teddy garden, rainy-day room, memory train and a theatre letter.', useWhen:'Use this when you want playful comfort — long-distance hugs, bad-day surprises, cute exploration, or a world they can wander.', flow:['Starts at a pink door with a teddy knocker','Pick a mood, gather flower reasons, talk to the teddy','Rainy room hug + voice note, memory train photos','Curtains open on the theatre letter'], chips:['Pink door','Mood café','Flowers','Voice note','Memory train'] },
+      { id:'christmas', name:'Christmas Surprise', label:'Tree · gifts · snow globe · letter', desc:'A snowy Christmas in one link: decorate the tree with wishes, unwrap gift messages, shake the snow globe of memories, then light the tree.', useWhen:'Use this when it is Christmas — for a partner, family or a friend far away who deserves more than a card.', flow:['Opens on a snowy tree with your song','Tap ornaments to hang wishes, unwrap gift messages','Snow-globe photos and videos with captions','A letter by the fire, then the grand tree lighting'], chips:['Decorate the tree','Gift messages','Snow globe','Letter','Song'] }
     ];
-    const fields = ['recipient','sender','uHeadline','uIntro','uQuestion','uBtnA','uBtnB','uResponse','uTimeline','uNotes','uQuiz','uLetter','uMemories','uFinal','uSecret','pOpening','pLyrics','pPhotos','pWords','pFinale','wDoor','wMoods','wFlowers','wJoke','wCompliment','wHugMsg','wMessage','wHugs','wMemories','wLetter','wSign'];
-    const uploadFields = ['uSongFile','uMediaFile','pSongFile','pMediaFile','wVoiceFile','wSongFile','wMediaFile'];
-    let state = { template:'universe', step:1, media:{ uSong:'', uMedia:[], pSong:'', pMedia:[], wVoice:'', wSong:'', wMedia:[] } };
-    const stepMap = { recipient:1,sender:1,uHeadline:1,uIntro:1,uQuestion:1,uBtnA:1,uBtnB:1,uResponse:1,uTimeline:1,pOpening:1,wDoor:1,uNotes:2,uQuiz:2,uLetter:2,pLyrics:2,pWords:2,wMoods:2,wFlowers:2,wJoke:2,wCompliment:2,wHugMsg:2,wMessage:2,wHugs:2,uSongFile:3,uMediaFile:3,uMemories:3,pSongFile:3,pMediaFile:3,pPhotos:3,wVoiceFile:3,wSongFile:3,wMediaFile:3,wMemories:3,uFinal:4,uSecret:4,pFinale:4,wLetter:4,wSign:4 };
+    const fields = ['recipient','sender','uHeadline','uIntro','uQuestion','uBtnA','uBtnB','uResponse','uTimeline','uNotes','uQuiz','uLetter','uMemories','uFinal','uSecret','pOpening','pLyrics','pPhotos','pWords','pFinale','wDoor','wMoods','wFlowers','wJoke','wCompliment','wHugMsg','wMessage','wHugs','wMemories','wLetter','wSign','cHeadline','cIntro','cOrnaments','cGifts','cCaptions','cLetter','cSign'];
+    const uploadFields = ['uSongFile','uMediaFile','pSongFile','pMediaFile','wVoiceFile','wSongFile','wMediaFile','cSongFile','cMediaFile'];
+    let state = { template:'universe', step:1, media:{ uSong:'', uMedia:[], pSong:'', pMedia:[], wVoice:'', wSong:'', wMedia:[], cSong:'', cMedia:[] } };
+    const stepMap = { recipient:1,sender:1,uHeadline:1,uIntro:1,uQuestion:1,uBtnA:1,uBtnB:1,uResponse:1,uTimeline:1,pOpening:1,wDoor:1,uNotes:2,uQuiz:2,uLetter:2,pLyrics:2,pWords:2,wMoods:2,wFlowers:2,wJoke:2,wCompliment:2,wHugMsg:2,wMessage:2,wHugs:2,uSongFile:3,uMediaFile:3,uMemories:3,pSongFile:3,pMediaFile:3,pPhotos:3,wVoiceFile:3,wSongFile:3,wMediaFile:3,wMemories:3,uFinal:4,uSecret:4,pFinale:4,wLetter:4,wSign:4,cHeadline:1,cIntro:1,cOrnaments:2,cGifts:2,cSongFile:3,cMediaFile:3,cCaptions:3,cLetter:4,cSign:4 };
     const stepCopy = [null,{title:'Start with the two names',desc:'We’ll build it slowly, scene by scene. The preview changes as you write.'},{title:'Write the heart of it',desc:'Notes, scenes and the words your person will actually read.'},{title:'Add photos, videos and songs',desc:'Free for now. Upload from your device and watch them appear in the preview.'},{title:'Finish the ending',desc:'Add the final moment, check the preview, then generate the link.'}];
 
     const examples = {
       universe:{ template:'universe', recipient:'Mia', sender:'Alex', uHeadline:'Hey, Mia.', uIntro:'I made a little something for you.\nBecause sometimes, just telling you I love you doesn’t feel like enough.\nTake your time. Tap slowly.', uQuestion:'Can I tell you something?', uBtnA:'Of course', uBtnB:'Tell me already', uResponse:'You are my favourite thing about being alive.', uTimeline:'Out of billions of people, millions of possibilities, and all the timelines that could have existed — I got to exist in the same one as you.', uNotes:'Your laugh | It fixes my worst days.\nYour kindness | You make ordinary rooms softer.\nYour courage | You keep going, even quietly.\nYour smile | My favourite notification.\nYour presence | Home feels closer with you.\nSimply you | That is the whole reason.', uQuiz:'What would I choose? | A million rupees | One more hour with you | A lifetime of pizza | Always. One more hour with you wins every time.\nWhat is my favourite thing about you? | Your smile | Your personality | Simply being you | All of them — because the answer is simply you.\nAm I lucky? | Yes | Obviously yes | Ridiculously yes | Correct. The quiz was rigged in your favour.', uLetter:'Dear Mia,\n\nSome people make ordinary days feel softer just by existing in them. Thank you for being my favourite part of so many little moments.\n\nWith love,\nAlex', uMemories:'First laugh | The day it started | A small moment that refused to stay small.\nRainy evening | Tea and stories | We talked until the rain gave up.\nPhoto booth | Too many smiles | Every frame looked like us.\nQuiet win | You believed in me | That belief still carries me.', uFinal:'Out of all the people in this world…\nOut of all the lives I could have lived…\nI’m so glad I got this one.\nBecause this one has you in it.', uSecret:'And that reason is you, Mia.' },
       proposal:{ template:'proposal', recipient:'Mia', sender:'Alex', pOpening:'Press play, and watch our song become a film — one line at a time.', pSong:'', pLyrics:'I found a light in an ordinary day.\nEvery small moment started pointing to you.\nYour laugh turned rooms into sunlight.\nI kept saving the best words for later.\nIf forever had a beginning, it would look like this.\nStay till the end — I have something of my own to say.\nWill you be mine?', pPhotos:' | The first photo that made me pause\n | The laugh I never want to forget\n | Us, in our favourite light', pWords:'one line at a time\nstay till the end\nmy words begin', pFinale:'The song ends. My words begin.\n\nMia, every line was only trying to say one thing properly: I choose you, in every timeline, in every ordinary day, in every little forever.\n\nWill you be mine?\n\nWith love, Alex' },
-      world:{ template:'world', recipient:'Mia', sender:'Alex', wDoor:'Someone made a tiny world just for you, Mia.', wMoods:'Happy | Sunshine tea | Keep this smile, it suits you.\nSad | Warm cocoa | Bad days are allowed here. Sit a while.\nTired | Honey milk | Rest now. I am right here.', wFlowers:'Rose | Your laugh fixes my day.\nTulip | You make rooms kinder.\nDaisy | Your courage is quiet and real.\nLily | Your smile is my favourite notification.\nSunflower | You turn me toward the light.\nViolet | Simply being you is enough.', wJoke:'Biscuit practised his bow all morning. He fell over twice.', wCompliment:'Biscuit says you are officially the best part of this village.', wHugMsg:'Hug delivered by Biscuit, Head of Hugs.', wMessage:'Alex left this with Biscuit: you are loved, even on grey days.', wHugs:'This hug is always on standby.\nThe lamp stays on for you.\nRain outside, warmth inside.', wVoice:'', wMemories:' | First laugh | 2026 | The carriage where it all began.\n | Rainy evening | 2026 | Tea, stories, and no hurry.\n | Photo booth | 2026 | Too many smiles for one frame.\n | Quiet win | 2026 | You believed in me first.', wLetter:'Dear Mia,\n\nTonight’s only show is this letter: you are my favourite part of every little world. Thank you for walking through mine.\n\nWith love, Alex', wSign:'Mia, you are my favourite part of every little world.' }
+      world:{ template:'world', recipient:'Mia', sender:'Alex', wDoor:'Someone made a tiny world just for you, Mia.', wMoods:'Happy | Sunshine tea | Keep this smile, it suits you.\nSad | Warm cocoa | Bad days are allowed here. Sit a while.\nTired | Honey milk | Rest now. I am right here.', wFlowers:'Rose | Your laugh fixes my day.\nTulip | You make rooms kinder.\nDaisy | Your courage is quiet and real.\nLily | Your smile is my favourite notification.\nSunflower | You turn me toward the light.\nViolet | Simply being you is enough.', wJoke:'Biscuit practised his bow all morning. He fell over twice.', wCompliment:'Biscuit says you are officially the best part of this village.', wHugMsg:'Hug delivered by Biscuit, Head of Hugs.', wMessage:'Alex left this with Biscuit: you are loved, even on grey days.', wHugs:'This hug is always on standby.\nThe lamp stays on for you.\nRain outside, warmth inside.', wVoice:'', wMemories:' | First laugh | 2026 | The carriage where it all began.\n | Rainy evening | 2026 | Tea, stories, and no hurry.\n | Photo booth | 2026 | Too many smiles for one frame.\n | Quiet win | 2026 | You believed in me first.', wLetter:'Dear Mia,\n\nTonight’s only show is this letter: you are my favourite part of every little world. Thank you for walking through mine.\n\nWith love, Alex', wSign:'Mia, you are my favourite part of every little world.' },
+      christmas:{ template:'christmas', recipient:'Mia', sender:'Alex', cHeadline:'Merry Christmas, Mia.', cIntro:'Someone wrapped a little Christmas just for you.\nNo postage, no waiting — just tap slowly.', cOrnaments:'Warmth | May your winter always be gentle.\nLaughter | Your laugh is my favourite carol.\nCourage | You carried this year beautifully.\nHome | Wherever you are feels like home.\nLight | You make dark days glow.\nUs | Every Christmas, I choose you.', cGifts:'A small promise | I will always save you the last cookie.\nA warm hug | Redeemable any cold evening.\nA future plan | Next Christmas, same us — closer.', cCaptions:'Our first snow day\nThat laugh, again\nUs, in winter light', cLetter:'Dear Mia,\n\nIf Christmas is about warmth, then you are the warmest part of my year. Thank you for every ordinary day you made feel like a small celebration.\n\nMerry Christmas.\nWith love, Alex', cSign:'Mia, you are my favourite part of every Christmas.' }
     };
 
     function encodeState(data){ const bytes=new TextEncoder().encode(JSON.stringify(data)); let bin=''; bytes.forEach(b=>bin+=String.fromCharCode(b)); return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
     function decodeState(text){ const b64=text.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-text.length%4)%4); const bin=atob(b64); return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))); }
     function readForm(){
       const data={template:state.template}; fields.forEach(id=>data[id]=$(id).value.trim());
-      data.uSong=state.media.uSong; data.pSong=state.media.pSong; data.wVoice=state.media.wVoice; data.wSong=state.media.wSong;
+      data.uSong=state.media.uSong; data.pSong=state.media.pSong; data.wVoice=state.media.wVoice; data.wSong=state.media.wSong; data.cSong=state.media.cSong;
       const uRows=rows(data.uMemories); const uCount=Math.max(uRows.length,state.media.uMedia.length);
       data.uMemories=Array.from({length:uCount},(_,i)=>{ const r=uRows[i]||[]; return [r[0]||('Memory '+(i+1)),r[1]||'',r[2]||'',state.media.uMedia[i]||''].join(' | '); }).join('\n');
       const captions=lines(data.pPhotos); const pCount=Math.max(captions.length,state.media.pMedia.length);
       data.pPhotos=Array.from({length:pCount},(_,i)=>`${state.media.pMedia[i]||''} | ${captions[i]||''}`).join('\n');
+      const cCaps=lines(data.cCaptions); const cCount=Math.max(cCaps.length,state.media.cMedia.length);
+      data.cPhotos=Array.from({length:cCount},(_,i)=>`${state.media.cMedia[i]||''} | ${cCaps[i]||''}`).join('\n');
       const wRows=rows(data.wMemories); const wCount=Math.max(wRows.length,state.media.wMedia.length);
       data.wMemories=Array.from({length:wCount},(_,i)=>{ const r=wRows[i]||[]; return [state.media.wMedia[i]||'',r[0]||('Memory '+(i+1)),r[1]||'',r[2]||''].join(' | '); }).join('\n');
       return data;
@@ -572,8 +609,48 @@
       root.querySelector('[data-w-song]')?.addEventListener('click',e=>{ const audio=root.querySelector('[data-w-audio]'); if(!audio) return; if(audio.paused){ audio.play().catch(()=>{}); e.currentTarget.textContent='♪ Playing'; } else { audio.pause(); e.currentTarget.textContent='♪ Song'; } });
     }
 
-    function renderTemplate(data){ if(data.template==='proposal') return proposalHtml(data); if(data.template==='world') return worldHtml(data); return universeHtml(data); }
-    function wireTemplate(scope){ scope.querySelectorAll('[data-template-root="universe"]').forEach(wireUniverse); scope.querySelectorAll('[data-template-root="proposal"]').forEach(wireProposal); scope.querySelectorAll('[data-template-root="world"]').forEach(wireWorld); }
+    function treeSvg(litCount){
+      const orn=[[150,66],[118,104],[182,104],[96,146],[150,140],[204,146],[76,192],[128,186],[178,186],[228,192],[104,232],[150,226],[198,232]];
+      const colors=['#ff5c8a','#ffd166','#8fb6ff','#ff8fab','#c4a8ff','#8fe3ae'];
+      const circles=orn.map((o,i)=>`<circle class="tree-orn${i<litCount?' lit':''}" cx="${o[0]}" cy="${o[1]}" r="9" fill="${colors[i%colors.length]}"/>`).join('');
+      return `<svg class="tree-svg" viewBox="0 0 300 290" aria-hidden="true"><path d="M150 14 l7 16 17 2 -12 12 3 17 -15 -8 -15 8 3 -17 -12 -12 17 -2 Z" fill="#ffd166"/><polygon points="150,34 196,108 104,108" fill="#1f7a4d"/><polygon points="150,78 218,168 82,168" fill="#17603d"/><polygon points="150,126 242,238 58,238" fill="#0f4d2f"/><rect x="136" y="238" width="28" height="26" rx="4" fill="#7a4a2b"/>${circles}</svg>`;
+    }
+    function christmasHtml(data){
+      const recipient=val(data,'recipient','Your person'), sender=val(data,'sender','Your name');
+      const ornaments=rows(data.cOrnaments||'Warmth | Your first Christmas wish here').slice(0,8);
+      const gifts=rows(data.cGifts||'Gift one | Your gift message here').slice(0,4);
+      const photos=rows(data.cPhotos||' | Your photo caption here').slice(0,12);
+      const ornColors=['#ff5c8a','#ffd166','#8fb6ff','#ff8fab','#c4a8ff','#8fe3ae','#ffb86b','#f6a8bc'];
+      return `<div class="tpl tpl-christmas" data-template-root="christmas">
+        <section class="c-scene active"><span class="sticker">🎄 a Christmas surprise</span><h3>${val(data,'cHeadline','Merry Christmas, '+recipient+'.')}</h3><p>${val(data,'cIntro','Someone wrapped a little Christmas just for you.').replace(/\n/g,'<br>')}</p><div class="c-tree-wrap" data-c-tree>${treeSvg(0)}</div><div class="scene-nav"><button class="tpl-btn rose" type="button" data-c-next>Open your surprise →</button>${data.cSong?`<button class="tpl-btn ghost" type="button" data-c-song>♪ Christmas song</button>`:''}</div></section>
+        <section class="c-scene"><p class="kicker">decorate the tree</p><h3>Every ornament is a wish</h3><p>Tap each ornament to hang it — and read what it carries.</p><div class="c-orn-grid">${ornaments.map((o,i)=>`<button class="c-orn" type="button" data-c-orn="${i}" style="--orn:${ornColors[i%ornColors.length]}"><span></span><strong>${esc(o[0]||('Wish '+(i+1)))}</strong></button>`).join('')}</div><div class="output" data-c-orn-output>0 of ${ornaments.length} wishes hung</div><div class="scene-nav"><button class="tpl-btn ghost" type="button" data-c-back>← Back</button><button class="tpl-btn rose" type="button" data-c-next>Next: your gifts →</button></div></section>
+        <section class="c-scene"><p class="kicker">under the tree</p><h3>Gifts, wrapped with words</h3><p>Tap a gift to unwrap it.</p><div class="c-gift-grid">${gifts.map((g,i)=>`<button class="c-gift" type="button" data-c-gift="${i}"><span class="c-gift-box">🎁</span><strong>${esc(g[0]||('Gift '+(i+1)))}</strong><span data-c-gift-msg>Tap to unwrap</span></button>`).join('')}</div><div class="scene-nav"><button class="tpl-btn ghost" type="button" data-c-back>← Back</button><button class="tpl-btn rose" type="button" data-c-next>Next: snow-globe memories →</button></div></section>
+        <section class="c-scene"><p class="kicker">shake the snow globe</p><h3>Memories in the snow</h3><div class="c-globe"><div class="c-globe-photo" data-c-photo>${photos[0]&&photos[0][0]?mediaHtml(photos[0][0],'Christmas memory'):'<span>Your photo or video here</span>'}</div></div><p class="c-caption" data-c-caption>${esc(photos[0]?.[1]||'Your caption here')}</p><div class="scene-nav"><button class="tpl-btn ghost" type="button" data-c-prev-photo>← Prev</button><button class="tpl-btn ghost" type="button" data-c-next-photo>Next photo →</button></div><div class="scene-nav"><button class="tpl-btn ghost" type="button" data-c-back>← Back</button><button class="tpl-btn rose" type="button" data-c-next>Next: your letter →</button></div></section>
+        <section class="c-scene"><p class="kicker">a letter by the fire</p><h3>For ${recipient}</h3><div class="letter-paper open">${val(data,'cLetter','Your Christmas letter will appear here.')}</div><div class="scene-nav"><button class="tpl-btn ghost" type="button" data-c-back>← Back</button><button class="tpl-btn rose" type="button" data-c-next>Light the tree →</button></div></section>
+        <section class="c-scene"><p class="kicker">the grand lighting</p><h3>Merry Christmas, ${recipient}</h3><div class="c-tree-wrap" data-c-finale-tree>${treeSvg(13)}</div><p class="c-sign">${val(data,'cSign','You are my favourite part of every Christmas.')}</p><p>With love, ${sender}</p><div class="scene-nav"><button class="tpl-btn ghost" type="button" data-c-back>← Back</button><button class="tpl-btn rose" type="button" data-c-replay>↺ Relive the surprise</button></div></section>
+        ${data.cSong?`<audio data-c-audio src="${esc(data.cSong)}" loop></audio>`:''}
+        <script type="application/json" data-c-data>${JSON.stringify({ornaments,gifts,photos}).replace(/</g,'\\u003c')}<\/script>
+      </div>`;
+    }
+    function wireChristmas(root){
+      const data=JSON.parse(root.querySelector('[data-c-data]').textContent);
+      const scenes=[...root.querySelectorAll('.c-scene')]; let idx=0;
+      const go=i=>{ idx=Math.max(0,Math.min(scenes.length-1,i)); scenes.forEach((s,j)=>s.classList.toggle('active',j===idx)); root.closest('.stage-frame,.preview')?.scrollTo({top:0,behavior:'smooth'}); };
+      root.querySelectorAll('[data-c-next]').forEach(b=>b.addEventListener('click',()=>go(idx+1)));
+      root.querySelectorAll('[data-c-back]').forEach(b=>b.addEventListener('click',()=>go(idx-1)));
+      root.querySelector('[data-c-replay]')?.addEventListener('click',()=>go(0));
+      const hung=new Set();
+      root.querySelectorAll('[data-c-orn]').forEach(b=>b.addEventListener('click',()=>{ const i=Number(b.dataset.cOrn); hung.add(i); b.classList.add('hung'); const o=data.ornaments[i]; root.querySelector('[data-c-orn-output]').innerHTML=`<strong>${esc(o[0]||'Wish')}</strong> — ${esc(o[1]||'Your wish here')}<br>${hung.size} of ${data.ornaments.length} wishes hung`; root.querySelector('[data-c-tree]').innerHTML=treeSvg(hung.size); }));
+      root.querySelectorAll('[data-c-gift]').forEach(b=>b.addEventListener('click',()=>{ const g=data.gifts[Number(b.dataset.cGift)]; b.classList.add('opened'); b.querySelector('[data-c-gift-msg]').textContent=g[1]||'Your gift message here'; }));
+      let photoIdx=0;
+      const showPhoto=()=>{ const p=data.photos[photoIdx]||[]; root.querySelector('[data-c-photo]').innerHTML=p[0]?mediaHtml(p[0],'Christmas memory'):'<span>Your photo or video here</span>'; root.querySelector('[data-c-caption]').textContent=p[1]||'Your caption here'; };
+      root.querySelector('[data-c-next-photo]')?.addEventListener('click',()=>{ photoIdx=(photoIdx+1)%Math.max(1,data.photos.length); showPhoto(); });
+      root.querySelector('[data-c-prev-photo]')?.addEventListener('click',()=>{ photoIdx=(photoIdx-1+Math.max(1,data.photos.length))%Math.max(1,data.photos.length); showPhoto(); });
+      root.querySelector('[data-c-song]')?.addEventListener('click',e=>{ const audio=root.querySelector('[data-c-audio]'); if(!audio) return; if(audio.paused){ audio.play().catch(()=>{}); e.currentTarget.textContent='♪ Playing'; } else { audio.pause(); e.currentTarget.textContent='♪ Christmas song'; } });
+    }
+
+    function renderTemplate(data){ if(data.template==='proposal') return proposalHtml(data); if(data.template==='world') return worldHtml(data); if(data.template==='christmas') return christmasHtml(data); return universeHtml(data); }
+    function wireTemplate(scope){ scope.querySelectorAll('[data-template-root="universe"]').forEach(wireUniverse); scope.querySelectorAll('[data-template-root="proposal"]').forEach(wireProposal); scope.querySelectorAll('[data-template-root="world"]').forEach(wireWorld); scope.querySelectorAll('[data-template-root="christmas"]').forEach(wireChristmas); }
     function renderPreview(){ $('preview').innerHTML=renderTemplate(readForm()); wireTemplate($('preview')); }
     function showStep(step){
       state.step=Math.max(1,Math.min(4,step));
@@ -589,7 +666,7 @@
       $('stepNext').textContent=state.step===4?'Preview ready':'Next step';
       $('stepNext').disabled=state.step===4;
     }
-    function updateFormGroups(){ ['universe','proposal','world'].forEach(id=>$('group-'+id).classList.toggle('active',state.template===id)); showStep(state.step||1); }
+    function updateFormGroups(){ ['universe','proposal','world','christmas'].forEach(id=>$('group-'+id).classList.toggle('active',state.template===id)); showStep(state.step||1); }
     function openBuilder(id){
       state.template=id; state.step=1;
       const chosen=templates.find(t=>t.id===id);
@@ -604,7 +681,7 @@
       document.querySelectorAll('[data-use-template]').forEach(btn=>btn.addEventListener('click',()=>{ location.hash='#/build/'+btn.dataset.useTemplate; }));
     }
     async function generateLink(){
-      const data=readForm(); const main = state.template==='proposal' ? ['pLyrics','pFinale'] : state.template==='world' ? ['wLetter'] : ['uLetter'];
+      const data=readForm(); const main = state.template==='proposal' ? ['pLyrics','pFinale'] : state.template==='world' ? ['wLetter'] : state.template==='christmas' ? ['cLetter'] : ['uLetter'];
       const missing=['recipient','sender',...main].find(id=>!data[id]);
       if(missing){ showStep(stepMap[missing]||1); $('shareNotice').hidden=false; $('shareNotice').textContent='Add the real details first: recipient, your name, and the main message for this template.'; setTimeout(()=>$(missing).focus(),50); return ''; }
       let url='';
@@ -641,6 +718,8 @@
     setupUpload('wVoiceFile','wVoice','wVoiceStatus',false);
     setupUpload('wSongFile','wSong','wSongStatus',false);
     setupUpload('wMediaFile','wMedia','wMediaStatus',true);
+    setupUpload('cSongFile','cSong','cSongStatus',false);
+    setupUpload('cMediaFile','cMedia','cMediaStatus',true);
     fields.forEach(id=>$(id).addEventListener('input',renderPreview));
     $('generateBtn').addEventListener('click',generateLink);
     $('copyBtn').addEventListener('click',async()=>{ const url=$('shareLink').value||await generateLink(); if(!url) return; try{ await navigator.clipboard.writeText(url); $('shareNotice').textContent='Copied. Send it to your person.'; }catch(e){ $('shareLink').select(); document.execCommand('copy'); } $('shareNotice').hidden=false; });
@@ -662,7 +741,7 @@
       const buildMatch=location.hash.match(/^#\/build\/(universe|proposal|world)$/);
       if(buildMatch){ openBuilder(buildMatch[1]); return; }
       document.body.classList.remove('recipient-mode','builder-page');
-      const occasionTemplates={'/digital-love-letter':'universe','/proposal-website':'proposal','/christmas-gift-website':'world','/birthday-surprise-website':'universe','/anniversary-gift':'universe'};
+      const occasionTemplates={'/digital-love-letter':'universe','/proposal-website':'proposal','/christmas-gift-website':'christmas','/birthday-surprise-website':'universe','/anniversary-gift':'universe'};
       if(occasionTemplates[location.pathname]) state.template=occasionTemplates[location.pathname];
       updateFormGroups(); renderCards(); renderPreview();
       if(location.hash==='#templates'||occasionTemplates[location.pathname]) setTimeout(()=>$('templates').scrollIntoView({behavior:'smooth'}),50);
