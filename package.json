@@ -1,0 +1,1 @@
+{"description":"MomentPages — tiny interactive gift websites with photos, videos and music.","engines":{"node":">=18"},"name":"momentpages","private":true,"scripts":{"start":"node server.js"},"version":"0.1.0"}

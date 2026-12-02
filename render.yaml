@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: momentpages
+    runtime: node
+    buildCommand: ""
+    startCommand: node server.js
+    plan: free
+    envVars:
+      - key: NODE_VERSION
+        value: "20"

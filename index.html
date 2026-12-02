@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MomentPages | Digital Love Letter & Gift Websites with Photos, Videos & Music</title>
+  <meta name="description" content="Create a digital love letter, proposal, birthday or Christmas gift website with photos, videos and music. Preview it live and share one private link — no app to download." />
+  <meta property="og:title" content="MomentPages — tiny websites for the people you love" />
+  <meta property="og:description" content="Digital love letters and interactive gift websites with photos, videos and music, shared by one private link." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"MomentPages","applicationCategory":"LifestyleApplication","operatingSystem":"Web","description":"Create digital love letters and interactive gift websites with photos, videos and music, shared by one private link.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+  <style>
+    :root { color-scheme:dark; --ink:#f8f5ff; --muted:#b9b0cf; --rose:#ff5c8a; --rose-dark:#ff8fab; --gold:#ffd166; --line:rgba(255,255,255,.1); --shadow:0 24px 70px rgba(0,0,0,.34); --radius:32px; --serif:Georgia,"Times New Roman",serif; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:var(--ink); background:linear-gradient(180deg,#05040d,#0b0718 55%,#100922); min-height:100vh; overflow-x:hidden; }
+    body::before { content:""; position:fixed; top:-220px; left:0; right:0; height:calc(100% + 220px); pointer-events:none; z-index:0; background-image:radial-gradient(circle,rgba(255,255,255,.75) 1px,transparent 1.6px); background-size:220px 220px; opacity:.42; transform:translate3d(0,0,0); will-change:transform; animation:starFall 42s linear infinite; }
+    @keyframes starFall { to { transform:translate3d(0,220px,0); } }
+    header,main,footer { position:relative; z-index:1; }
+    @media (prefers-reduced-motion:reduce){ body::before{animation:none} }
+    button,input,textarea,select { font:inherit; }
+    .shell { width:min(1180px,calc(100% - 32px)); margin:0 auto; }
+    header { position:sticky; top:0; z-index:30; background:rgba(5,4,13,.94); border-bottom:1px solid var(--line); }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:16px 0; }
+    .brand { display:flex; align-items:center; gap:10px; font-family:var(--serif); font-size:20px; font-weight:500; letter-spacing:-.01em; }
+    .mark { width:32px; height:32px; border-radius:50%; display:grid; place-items:center; color:white; background:linear-gradient(135deg,var(--rose),#ffb86b); font-size:14px; }
+    .links { display:flex; gap:22px; color:var(--muted); font-size:13px; letter-spacing:.02em; } .links a { color:inherit; text-decoration:none; }
+    .btn { border:0; border-radius:999px; padding:13px 22px; cursor:pointer; background:#f8f5ff; color:#171321; font-weight:650; letter-spacing:.01em; box-shadow:0 12px 28px rgba(0,0,0,.22); }
+    .btn.rose { background:linear-gradient(135deg,var(--rose),#d93b68); color:white; }
+    .btn.ghost { background:rgba(255,255,255,.06); color:var(--ink); border:1px solid var(--line); box-shadow:none; }
+    .btn:disabled { opacity:.55; cursor:not-allowed; }
+    .hero { padding:92px 0 40px; max-width:920px; }
+    .eyebrow { display:inline-flex; padding:8px 13px; border:1px solid var(--line); border-radius:999px; background:rgba(255,255,255,.04); color:var(--muted); font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+    h1 { font-family:var(--serif); font-weight:500; font-size:clamp(44px,7vw,84px); line-height:1.02; letter-spacing:-.02em; margin:24px 0 20px; } h1 span { color:var(--rose-dark); font-style:italic; }
+    .lead { font-size:clamp(17px,2vw,20px); line-height:1.65; color:var(--muted); max-width:650px; }
+    .hero-meta { display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:26px; color:var(--muted); font-size:13px; }
+    .hero-meta span:before { content:"✓"; color:var(--rose-dark); margin-right:7px; }
+    section { padding:64px 0; }
+    .section-head { max-width:760px; margin-bottom:30px; }
+    h2 { font-family:var(--serif); font-weight:500; font-size:clamp(32px,4vw,50px); letter-spacing:-.02em; line-height:1.08; margin:0 0 14px; }
+    .section-head p { color:var(--muted); line-height:1.65; margin:0; max-width:640px; }
+    .card { background:#100c1f; border:1px solid var(--line); border-radius:var(--radius); padding:26px; box-shadow:0 18px 50px rgba(0,0,0,.24); }
+    .template-list { display:grid; gap:22px; }
+    .template-card { display:grid; grid-template-columns:430px 1fr; gap:32px; align-items:start; overflow:hidden; }
+    .template-card.active { border-color:rgba(255,92,138,.45); }
+    .stage-frame { height:640px; border-radius:34px; overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; border:8px solid #05040a; background:#05040a; box-shadow:var(--shadow); }
+    .stage-frame::-webkit-scrollbar,.preview::-webkit-scrollbar { width:8px; } .stage-frame::-webkit-scrollbar-thumb,.preview::-webkit-scrollbar-thumb { background:rgba(255,92,138,.55); border-radius:999px; }
+    .preview-hint { margin-top:10px; font-size:12px; color:var(--muted); font-weight:700; }
+    .template-info h3 { font-family:var(--serif); font-weight:500; font-size:36px; letter-spacing:-.02em; margin:6px 0 12px; }
+    .template-info p { color:var(--muted); line-height:1.65; }
+    .selected-badge { display:none; margin-left:8px; vertical-align:middle; font-size:11px; color:white; background:#d93b68; border-radius:999px; padding:4px 8px; }
+    .template-card.active .selected-badge { display:inline-flex; }
+    .use-note { border-radius:18px; padding:15px 16px; background:rgba(255,209,102,.07); border:1px solid rgba(255,209,102,.22); color:#ffe3b3; font-size:13px; line-height:1.6; margin:18px 0; }
+    .flow { display:grid; margin:20px 0; }
+    .flow div { display:flex; gap:12px; align-items:flex-start; color:#d8d2ea; font-size:14px; line-height:1.5; padding:10px 0; border-top:1px solid rgba(255,255,255,.06); }
+    .flow div:first-child { border-top:0; }
+    .flow b { color:var(--rose-dark); font-family:var(--serif); font-style:italic; font-weight:500; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 22px; }
+    .chip { font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#cfc7e6; background:transparent; border:1px solid var(--line); border-radius:999px; padding:7px 10px; }
+    #builder { display:none; } body.builder-page #builder, body.recipient-mode #builder { display:block; }
+    body.builder-page .hero, body.builder-page #occasions, body.builder-page #templates, body.builder-page #how, body.builder-page #faq, body.builder-page footer { display:none; }
+    .occasion-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:16px; }
+    .occasion-card h3 { font-family:var(--serif); font-weight:500; font-size:24px; margin:8px 0 10px; }
+    .occasion-card p { color:var(--muted); line-height:1.6; font-size:14px; margin:0 0 16px; }
+    .occasion-card .btn { padding:10px 16px; font-size:13px; }
+    .faq-list { display:grid; gap:14px; max-width:820px; }
+    .faq-item h3 { font-family:var(--serif); font-weight:500; font-size:21px; margin:0 0 8px; }
+    .faq-item p { color:var(--muted); line-height:1.65; margin:0; }
+    body.builder-page #builder { padding-top:28px; }
+    .builder-steps { border:1px solid var(--line); border-radius:22px; padding:16px; background:linear-gradient(145deg,rgba(255,92,138,.14),rgba(124,92,255,.12)); }
+    .builder-steps h3 { margin:0 0 6px; font-family:var(--serif); font-weight:500; font-size:24px; letter-spacing:-.01em; }
+    .builder-steps p { margin:0; color:var(--muted); line-height:1.5; font-size:13px; }
+    .step-progress { height:9px; border-radius:999px; background:rgba(255,255,255,.12); overflow:hidden; margin:14px 0 10px; }
+    .step-progress span { display:block; height:100%; width:25%; background:linear-gradient(90deg,var(--rose),#ffb86b); transition:width .3s ease; }
+    .step-dots { display:flex; gap:7px; } .step-dots i { width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,.22); } .step-dots i.on { background:var(--rose-dark); }
+    .step-nav { display:flex; gap:10px; margin-top:16px; } .step-nav .btn { flex:1; }
+    .builder-top { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:18px; }
+    .builder { display:grid; grid-template-columns:460px 1fr; gap:20px; align-items:start; }
+    .form { display:grid; gap:14px; }
+    .field-group { display:none; gap:14px; } .field-group.active { display:grid; }
+    label { display:grid; gap:8px; font-size:11px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+    input,textarea,select { width:100%; border:1px solid var(--line); border-radius:14px; padding:13px 14px; background:rgba(255,255,255,.04); color:var(--ink); outline:none; font-size:15px; text-transform:none; letter-spacing:0; }
+    input::placeholder,textarea::placeholder { color:rgba(185,176,207,.72); }
+    textarea { min-height:86px; resize:vertical; line-height:1.5; }
+    input:focus,textarea:focus,select:focus { border-color:rgba(255,92,138,.65); box-shadow:0 0 0 4px rgba(255,92,138,.12); }
+    .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .hint { font-size:12px; color:var(--muted); line-height:1.45; font-weight:500; }
+    .preview-wrap { position:sticky; top:92px; }
+    .preview-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+    .preview-bar strong { font-family:var(--serif); font-weight:500; font-size:20px; }
+    .preview { height:680px; border-radius:34px; overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; border:1px solid var(--line); box-shadow:var(--shadow); background:#0b0914; }
+    .share-box { display:grid; gap:10px; margin-top:16px; } .share-line { display:flex; gap:10px; } .share-line input { flex:1; font-size:13px; }
+    .notice { border-radius:18px; padding:13px 14px; background:rgba(255,209,102,.1); border:1px solid rgba(255,209,102,.32); color:#ffe3b3; font-size:13px; line-height:1.5; }
+    .notice.ok { background:rgba(52,211,153,.12); border-color:rgba(52,211,153,.35); color:#a7f3d0; }
+    .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; } .step b { display:block; font-family:var(--serif); font-style:italic; font-weight:500; font-size:30px; color:var(--rose-dark); margin-bottom:10px; } .step h3 { font-family:var(--serif); font-weight:500; font-size:21px; margin:0 0 8px; } .step p { color:var(--muted); line-height:1.6; margin:0; font-size:14px; }
+    .price { font-size:42px; font-weight:900; letter-spacing:-.05em; } .price small { font-size:14px; color:var(--muted); }
+    ul { padding-left:18px; color:var(--muted); line-height:1.7; }
+    footer { padding:42px 0 58px; color:var(--muted); border-top:1px solid var(--line); }
+    .recipient-mode header,.recipient-mode .hero,.recipient-mode #occasions,.recipient-mode #templates,.recipient-mode #how,.recipient-mode #faq,.recipient-mode footer { display:none; }
+    .recipient-mode #builder { padding-top:18px; } .recipient-mode .builder { grid-template-columns:1fr; } .recipient-mode .form-card,.recipient-mode .builder-top,.recipient-mode .preview-bar .btn { display:none; }
+    .recipient-mode .preview-wrap { position:static; } .recipient-mode .preview { height:calc(100vh - 36px); border-radius:28px; }
+    .made-with { text-align:center; color:var(--muted); font-size:13px; margin-top:12px; }
+
+    /* Shared template stage */
+    .tpl { height:auto; min-height:100%; padding:26px; position:relative; overflow:visible; }
+    .tpl h3 { font-family:var(--serif); font-weight:500; font-size:clamp(30px,4.4vw,52px); line-height:1.04; letter-spacing:-.02em; margin:12px 0 14px; }
+    .tpl p { line-height:1.6; }
+    .kicker { font-size:12px; letter-spacing:.13em; text-transform:uppercase; font-weight:900; opacity:.72; }
+    .tpl-btn { border:0; border-radius:999px; padding:11px 15px; cursor:pointer; font-weight:800; background:rgba(255,255,255,.92); color:#171321; }
+    .tpl-btn.rose { background:linear-gradient(135deg,var(--rose),var(--rose-dark)); color:white; }
+    .tpl-btn.ghost { background:rgba(255,255,255,.14); color:inherit; border:1px solid rgba(255,255,255,.28); }
+    .tpl-proposal .tpl-btn.ghost,.tpl-world .tpl-btn.ghost { background:rgba(255,255,255,.55); border-color:rgba(23,19,33,.12); }
+    .scene-nav { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+    .progress { height:8px; border-radius:999px; background:rgba(255,255,255,.18); overflow:hidden; margin:14px 0 8px; }
+    .progress span { display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--rose),#ffb86b); transition:width .3s ease; }
+    .dots { display:flex; gap:6px; margin:8px 0 14px; } .dots i { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.28); } .dots i.on { background:white; }
+    .tpl-proposal .progress,.tpl-world .progress { background:rgba(23,19,33,.1); } .tpl-proposal .dots i,.tpl-world .dots i { background:rgba(23,19,33,.16); } .tpl-proposal .dots i.on,.tpl-world .dots i.on { background:var(--rose-dark); }
+
+    /* Universe */
+    .tpl-universe { background:radial-gradient(circle at 20% 8%,rgba(255,255,255,.24),transparent 16rem),linear-gradient(160deg,#171321,#35205c 58%,#7b2d5b); color:white; }
+    .tpl-universe:before { content:""; position:absolute; inset:0; background-image:radial-gradient(circle,rgba(255,255,255,.8) 1px,transparent 1.6px); background-size:34px 34px; opacity:.18; pointer-events:none; }
+    .tpl-universe > * { position:relative; }
+    .u-top { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .u-scene { display:none; } .u-scene.active { display:block; animation:fade .35s ease; }
+    @keyframes fade { from { opacity:0; transform:translateY(8px);} to { opacity:1; transform:none;} }
+    .sky-box { border:1px solid rgba(255,255,255,.24); background:rgba(255,255,255,.08); border-radius:24px; padding:14px; cursor:pointer; margin:16px 0; }
+    .heart-path { fill:none; stroke:#ffb3c6; stroke-width:3; stroke-linecap:round; stroke-dasharray:520; stroke-dashoffset:520; transition:stroke-dashoffset 1.2s ease; }
+    .sky-box.drawn .heart-path { stroke-dashoffset:0; }
+    .note-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(118px,1fr)); gap:10px; margin:16px 0; }
+    .u-note { border:1px solid rgba(255,255,255,.24); background:rgba(255,255,255,.12); color:white; border-radius:18px; padding:13px; text-align:left; cursor:pointer; min-height:104px; }
+    .u-note strong { display:block; margin-bottom:7px; } .u-note span { display:none; font-size:13px; line-height:1.45; } .u-note.open span { display:block; }
+    .quiz-options { display:grid; gap:9px; margin:14px 0; }
+    .quiz-options button { border:1px solid rgba(255,255,255,.24); background:rgba(255,255,255,.12); color:white; border-radius:16px; padding:12px; text-align:left; cursor:pointer; font-weight:750; }
+    .letter-paper { display:none; border-radius:22px; padding:18px; background:rgba(255,255,255,.94); color:#33231f; white-space:pre-line; margin-top:14px; max-height:250px; overflow:auto; }
+    .letter-paper.open { display:block; }
+    .star-row { display:flex; flex-wrap:wrap; gap:12px; margin:18px 0; }
+    .star-btn { width:46px; height:46px; border-radius:50%; border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.14); color:white; cursor:pointer; font-size:20px; }
+    .output { border-radius:18px; padding:13px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); margin-top:12px; line-height:1.55; }
+    .final-line { font-family:Georgia,serif; font-size:24px; line-height:1.35; min-height:96px; }
+
+    /* Proposal */
+    .tpl-proposal { background:radial-gradient(circle at 80% 10%,rgba(255,255,255,.65),transparent 16rem),linear-gradient(160deg,#fffaf0,#f7e3bd 58%,#e8b4b8); color:#33231f; font-family:Georgia,serif; }
+    .p-opening { min-height:100%; display:flex; flex-direction:column; justify-content:center; }
+    .p-stage,.p-finale { display:none; min-height:100%; } .p-stage.active,.p-finale.active { display:block; }
+    .p-photo { height:170px; border-radius:24px; background:rgba(255,255,255,.55); border:1px dashed rgba(23,19,33,.18); display:grid; place-items:center; overflow:hidden; margin:14px 0; text-align:center; padding:14px; }
+    .p-photo img { width:100%; height:100%; object-fit:cover; }
+    .p-lines { min-height:140px; display:grid; align-content:center; gap:8px; }
+    .p-prev,.p-next { opacity:.42; font-size:17px; } .p-cur { font-size:clamp(26px,4vw,42px); line-height:1.08; letter-spacing:-.03em; }
+    .p-words { min-height:54px; border-radius:18px; padding:12px; background:rgba(255,255,255,.55); margin:12px 0; font-style:italic; }
+    .player { display:grid; gap:10px; margin-top:14px; } .player input[type=range] { padding:0; }
+    .speech { white-space:pre-line; background:rgba(255,255,255,.62); border-radius:22px; padding:18px; max-height:330px; overflow:auto; line-height:1.65; }
+
+    /* Little World */
+    .tpl-world { background:linear-gradient(160deg,#fff5f7,#fff7c2 48%,#dff7e8); color:#2f2a32; }
+    .w-door { min-height:100%; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
+    .door-art { width:150px; height:210px; border-radius:90px 90px 18px 18px; background:linear-gradient(160deg,#ffb3c6,#ff5c8a); border:8px solid rgba(255,255,255,.75); box-shadow:0 24px 50px rgba(217,59,104,.25); margin:18px 0; position:relative; }
+    .door-art:after { content:""; position:absolute; right:22px; top:96px; width:14px; height:14px; border-radius:50%; background:#fff3b0; }
+    .w-village { display:none; min-height:100%; } .w-village.active { display:block; }
+    .w-nav { display:flex; flex-wrap:wrap; gap:7px; margin:12px 0; }
+    .w-nav button { border:1px solid rgba(23,19,33,.1); background:rgba(255,255,255,.65); border-radius:999px; padding:8px 10px; cursor:pointer; font-size:12px; font-weight:850; }
+    .w-nav button.on { background:#171321; color:white; }
+    .w-scene { display:none; } .w-scene.active { display:block; animation:fade .3s ease; }
+    .w-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(104px,1fr)); gap:10px; margin:14px 0; }
+    .w-card { border-radius:20px; padding:14px; background:rgba(255,255,255,.66); border:1px solid rgba(23,19,33,.08); }
+    .w-card button { margin-top:8px; }
+    .teddy { font-size:74px; line-height:1; margin:10px 0; }
+    .rain-box { border-radius:22px; padding:16px; background:linear-gradient(160deg,#334155,#64748b); color:white; position:relative; overflow:hidden; }
+    .rain-box:before { content:""; position:absolute; inset:0; background-image:repeating-linear-gradient(105deg,rgba(255,255,255,.18) 0 1px,transparent 1px 12px); animation:rain .7s linear infinite; }
+    @keyframes rain { to { transform:translateY(12px);} }
+    .rain-box > * { position:relative; }
+    .lamp-on { background:linear-gradient(160deg,#f59e0b,#fde68a) !important; color:#33231f !important; }
+    .train { display:flex; gap:8px; align-items:end; margin:16px 0; overflow-x:auto; padding-bottom:6px; }
+    .carriage { min-width:86px; height:74px; border-radius:16px 16px 10px 10px; background:#ffb3c6; border:3px solid rgba(255,255,255,.8); cursor:pointer; font-weight:850; }
+    .carriage:nth-child(2){background:#a8c8ff}.carriage:nth-child(3){background:#b8f1cc}.carriage:nth-child(4){background:#ffe29a}.carriage:nth-child(5){background:#d8bbff}
+    .curtains { position:relative; height:190px; border-radius:24px; overflow:hidden; background:#fff7ed; margin:14px 0; }
+    .curtain { position:absolute; top:0; bottom:0; width:52%; background:repeating-linear-gradient(90deg,#b91c1c 0 18px,#991b1b 18px 36px); transition:transform .8s ease; z-index:2; }
+    .curtain.left{left:0}.curtain.right{right:0}.curtains.open .left{transform:translateX(-92%)}.curtains.open .right{transform:translateX(92%)}
+    .curtain-letter { position:absolute; inset:18px; display:grid; place-items:center; text-align:center; padding:16px; overflow:auto; }
+    .modal { display:none; position:absolute; inset:0; background:rgba(23,19,33,.55); z-index:5; place-items:center; padding:20px; }
+    .modal.open { display:grid; } .modal-card { background:white; border-radius:24px; padding:18px; max-width:340px; width:100%; }
+    .modal-card img { width:100%; height:180px; object-fit:cover; border-radius:16px; background:#f3f4f6; }
+    @media (max-width:1000px){ .template-card,.builder{grid-template-columns:1fr}.preview-wrap{position:static}.links{display:none}.grid3,.steps{grid-template-columns:1fr}.row{grid-template-columns:1fr}.stage-frame{height:600px}.preview{height:620px} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell nav">
+      <a class="brand" href="#top" style="text-decoration:none"><span class="mark">♥</span> MomentPages</a>
+      <nav class="links"><a href="#occasions">Occasions</a><a href="#templates">Templates</a><a href="#how">How it works</a></nav>
+      <a class="btn rose" href="#templates" style="text-decoration:none">Choose template</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="shell hero">
+      <span class="eyebrow">Digital gifts · made by link</span>
+      <h1>A tiny website, made only for <span>someone you love.</span></h1>
+      <p class="lead">Choose a template, add your words, photos, videos and songs, and send one private link. They open it on their phone and discover each moment.</p>
+      <div class="hero-meta"><span>No app to download</span><span>Preview before you send</span><span>Photos, videos & songs free</span></div>
+    </div>
+
+    <section id="occasions" class="shell">
+      <div class="section-head">
+        <h2>One gift for every occasion</h2>
+        <p>Start with the moment — a love letter, a proposal, a birthday, Christmas — then make it yours with photos, videos and music.</p>
+      </div>
+      <div class="occasion-grid">
+        <article class="card occasion-card"><p class="kicker">Digital love letter</p><h3>Love Letter Website</h3><p>A starry letter with notes, a quiz, memory stars and a final secret — made for anniversaries and quiet confessions.</p><a class="btn rose" href="#/build/universe" style="text-decoration:none">Make a love letter</a></article>
+        <article class="card occasion-card"><p class="kicker">Proposal website</p><h3>Proposal Film</h3><p>Your song becomes a film, line by line, until the music ends and your words begin.</p><a class="btn rose" href="#/build/proposal" style="text-decoration:none">Make a proposal</a></article>
+        <article class="card occasion-card"><p class="kicker">Long-distance gift</p><h3>Little World</h3><p>A tiny world with a café, flowers, a teddy, a rainy-day hug and a memory train — for comfort from far away.</p><a class="btn rose" href="#/build/world" style="text-decoration:none">Make a little world</a></article>
+        <article class="card occasion-card"><p class="kicker">Christmas gift website</p><h3>Christmas Surprise</h3><p>A seasonal Christmas template is coming soon. Until then, Little World adapts beautifully for a cosy holiday surprise.</p><a class="btn ghost" href="#/build/world" style="text-decoration:none">Start with Little World</a></article>
+        <article class="card occasion-card"><p class="kicker">Birthday surprise website</p><h3>Birthday Moment</h3><p>A birthday template is coming soon. The love-letter flow already works for a heartfelt birthday page with photos and music.</p><a class="btn ghost" href="#/build/universe" style="text-decoration:none">Start with Love Letter</a></article>
+      </div>
+    </section>
+
+    <section id="templates" class="shell">
+      <div class="section-head">
+        <h2>Choose the gift</h2>
+        <p>Each preview is a working example — tap through it exactly like your person would. The builder opens only after you choose.</p>
+      </div>
+      <div class="template-list" id="templateCards"></div>
+    </section>
+
+    <section id="builder" class="shell">
+      <div class="builder-top">
+        <div class="section-head" style="margin-bottom:0">
+          <h2 id="builderTitle">Build your page</h2>
+          <p id="builderIntro">Now fill your real details. The example above was only a preview.</p>
+        </div>
+        <button class="btn ghost" type="button" id="backToTemplates">Choose another</button>
+      </div>
+      <div class="builder">
+        <form class="card form form-card" id="builderForm">
+          <div class="builder-steps">
+            <p class="kicker" id="stepKicker">Step 1 of 4</p>
+            <h3 id="stepTitle">Start with the two names</h3>
+            <p id="stepDesc">We’ll build it slowly, scene by scene. The preview on the right changes as you write.</p>
+            <div class="step-progress"><span id="stepProgress"></span></div>
+            <div class="step-dots" id="stepDots"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="row">
+            <label>Recipient name<input id="recipient" placeholder="Their name" maxlength="40" /></label>
+            <label>Your name<input id="sender" placeholder="Your name" maxlength="40" /></label>
+          </div>
+
+          <div class="field-group" id="group-universe">
+            <label>Opening headline<input id="uHeadline" placeholder="Hey, [their name]." maxlength="80" /></label>
+            <label>Opening lines<textarea id="uIntro" placeholder="I made a little something for you. Take your time. Tap slowly."></textarea></label>
+            <div class="row"><label>Before-we-begin question<input id="uQuestion" placeholder="Can I tell you something?" /></label><label>Response after they tap<input id="uResponse" placeholder="You are my favourite thing about being alive." /></label></div>
+            <div class="row"><label>Button A<input id="uBtnA" placeholder="Of course" /></label><label>Button B<input id="uBtnB" placeholder="Tell me already" /></label></div>
+            <label>Timeline / sky text<textarea id="uTimeline" placeholder="Out of billions of people, I got to exist in the same timeline as you."></textarea></label>
+            <label>Six notes — Title | text, one per line<textarea id="uNotes" placeholder="Note one | Your text here"></textarea></label>
+            <label>Quiz — Question | option 1 | option 2 | option 3 | response<textarea id="uQuiz" placeholder="What would I choose? | Money | One more hour with you | Pizza | Always you."></textarea></label>
+            <label>Letter<textarea id="uLetter" placeholder="Write your real letter here."></textarea></label>
+            <label>Upload a song (optional)<input id="uSongFile" type="file" accept="audio/*" /><span class="hint" id="uSongStatus">No song chosen</span></label>
+            <label>Memory stars — Label | Title | text<textarea id="uMemories" placeholder="First laugh | The day it started | Your memory text"></textarea></label>
+            <label>Upload memory photos / videos<input id="uMediaFile" type="file" accept="image/*,video/*" multiple /><span class="hint" id="uMediaStatus">Photos attach to memory stars in order</span></label>
+            <label>Final lines, one per line<textarea id="uFinal" placeholder="Out of all the people in this world…"></textarea></label>
+            <label>Final secret<input id="uSecret" placeholder="The reason is you." /></label>
+          </div>
+
+          <div class="field-group" id="group-proposal">
+            <label>Opening line<input id="pOpening" placeholder="Press play, and watch our song become a film." /></label>
+            <label>Upload your song<input id="pSongFile" type="file" accept="audio/*" /><span class="hint" id="pSongStatus">No song chosen</span></label>
+            <label>Lyric / story lines, one per line<textarea id="pLyrics" placeholder="One line at a time, synced across the song."></textarea><span class="hint">Lines are spaced across the song. Use your own words or licensed lyrics.</span></label>
+            <label>Upload photos / videos<input id="pMediaFile" type="file" accept="image/*,video/*" multiple /><span class="hint" id="pMediaStatus">No photos or videos chosen</span></label>
+            <label>Photo / video captions, one per line<textarea id="pPhotos" placeholder="The day we laughed"></textarea></label>
+            <label>Words interludes, one per line<textarea id="pWords" placeholder="A short line that rises between scenes."></textarea></label>
+            <label>Finale speech<textarea id="pFinale" placeholder="The song ends. My words begin…"></textarea></label>
+          </div>
+
+          <div class="field-group" id="group-world">
+            <label>Door line<input id="wDoor" placeholder="Someone made a tiny world just for you." /></label>
+            <label>Café moods — Mood | Drink | Message<textarea id="wMoods" placeholder="Happy | Sunshine tea | Keep this smile."></textarea></label>
+            <label>Flowers — Name | Reason<textarea id="wFlowers" placeholder="Rose | Because your laugh fixes my day."></textarea></label>
+            <div class="row"><label>Teddy joke<input id="wJoke" placeholder="A joke from the teddy" /></label><label>Teddy compliment<input id="wCompliment" placeholder="A compliment from the teddy" /></label></div>
+            <div class="row"><label>Teddy hug line<input id="wHugMsg" placeholder="Hug delivered." /></label><label>Teddy message<input id="wMessage" placeholder="A message the teddy keeps safe." /></label></div>
+            <label>Rainy-room hug lines, one per line<textarea id="wHugs" placeholder="This hug is always on standby."></textarea></label>
+            <label>Upload a voice note<input id="wVoiceFile" type="file" accept="audio/*" /><span class="hint" id="wVoiceStatus">No voice note chosen</span></label>
+            <label>Memory train — Title | Date | Caption<textarea id="wMemories" placeholder="First trip | 2026 | Caption here"></textarea></label>
+            <label>Upload train photos / videos<input id="wMediaFile" type="file" accept="image/*,video/*" multiple /><span class="hint" id="wMediaStatus">Photos attach to carriages in order</span></label>
+            <label>Theatre letter<textarea id="wLetter" placeholder="Write the letter behind the curtains."></textarea></label>
+            <label>Finale sign<input id="wSign" placeholder="You are my favourite part of every little world." /></label>
+          </div>
+
+          <div class="step-nav">
+            <button class="btn ghost" type="button" id="stepBack">Back</button>
+            <button class="btn rose" type="button" id="stepNext">Next step</button>
+          </div>
+          <div data-final-step>
+            <div class="notice" id="mediaNotice">Free for now: upload photos, videos and songs from your device.</div>
+            <button class="btn rose" type="button" id="generateBtn" style="margin-top:12px;width:100%">Generate share link</button>
+            <div class="share-box">
+              <label>Share link<span class="share-line"><input id="shareLink" readonly placeholder="Your link will appear here" /><button class="btn" type="button" id="copyBtn">Copy</button></span></label>
+              <div class="notice ok" id="shareNotice" hidden>Link ready. Send it to your person.</div>
+              <button class="btn ghost" type="button" id="deleteBtn" hidden style="margin-top:10px">Delete this page</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="preview-wrap">
+          <div class="preview-bar"><strong>Live preview</strong><button class="btn ghost" type="button" id="recipientBtn">Open recipient view</button></div>
+          <div class="preview" id="preview"></div>
+          <div class="made-with">Made with MomentPages</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="shell">
+      <div class="section-head"><h2>How it works</h2><p>Simple enough for anyone, personal enough to feel handmade.</p></div>
+      <div class="steps">
+        <div class="card step"><b>1</b><h3>Try the examples</h3><p>Tap through the real flows on the homepage.</p></div>
+        <div class="card step"><b>2</b><h3>Choose one</h3><p>The builder opens with that template’s real placeholders.</p></div>
+        <div class="card step"><b>3</b><h3>Add your details</h3><p>Messages, free photos/videos/songs, voice note and finale.</p></div>
+        <div class="card step"><b>4</b><h3>Share the link</h3><p>Your person opens one link and walks through it.</p></div>
+      </div>
+    </section>
+
+    <section id="faq" class="shell">
+      <div class="section-head"><h2>Questions, answered</h2></div>
+      <div class="faq-list">
+        <article class="card faq-item"><h3>What is a digital love letter website?</h3><p>It is a private web page that opens like a gift: your words, photos, videos and music unfold moment by moment on their phone, from one shareable link.</p></article>
+        <article class="card faq-item"><h3>Can I make a Christmas or birthday gift website?</h3><p>Yes — MomentPages is built for occasions beyond love letters. Dedicated Christmas and birthday templates are coming soon, and the current templates already adapt well for both.</p></article>
+        <article class="card faq-item"><h3>Do they need to download an app?</h3><p>No. The page opens in any phone browser from the link you send. No app, no account for the person receiving it.</p></article>
+        <article class="card faq-item"><h3>Is it free?</h3><p>Yes, for now — templates, photos, videos and songs are free while we grow. You preview everything before you send it.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="shell">MomentPages · Tiny interactive gift websites for love letters, proposals, birthdays, Christmas and more.</div></footer>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const esc = (s='') => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const lines = (s='') => String(s).split('\n').map(x=>x.trim()).filter(Boolean);
+    const rows = (s='') => lines(s).map(line=>line.split('|').map(x=>x.trim()));
+    const templates = [
+      { id:'universe', name:'A Little Universe', label:'Scenes · notes · quiz · letter', desc:'A scene-by-scene starry journey: welcome, a playful question, tap-the-sky constellation, six notes, a biased quiz, a letter, memory stars and a final secret.', useWhen:'Use this when you want a soft emotional journey — birthday, anniversary, apology, long-distance, or “I was thinking of you.”', flow:['Opens on a starry stage with progress, music and replay','Tap the sky to draw a heart constellation','Open six notes, answer a 3-question quiz, read the letter','Tap memory stars, then reveal the final secret'], chips:['8 scenes','6 notes','Quiz','Letter','Memory stars'] },
+      { id:'proposal', name:'Lyric Film Proposal', label:'Song · timed lines · finale speech', desc:'A cinematic lyric-film: press play, lines arrive with the song, photos appear at their moments, then the music ends and your speech begins.', useWhen:'Use this when there is one big moment — proposing, confessing, or making a song carry the whole story.', flow:['Opens with “press play” and a sound-on note','Lines, moods and photos change with the song','Player controls, seek bar and skip-to-end','Finale speech appears after the song'], chips:['Timed lines','Photo cues','Player','Finale speech'] },
+      { id:'world', name:'Little World', label:'Door · café · flowers · train · theatre', desc:'A pastel tiny world behind a pink door: mood café, flower shop, teddy garden, rainy-day room, memory train and a theatre letter.', useWhen:'Use this when you want playful comfort — long-distance hugs, bad-day surprises, cute exploration, or a world they can wander.', flow:['Starts at a pink door with a teddy knocker','Pick a mood, gather flower reasons, talk to the teddy','Rainy room hug + voice note, memory train photos','Curtains open on the theatre letter'], chips:['Pink door','Mood café','Flowers','Voice note','Memory train'] }
+    ];
+    const fields = ['recipient','sender','uHeadline','uIntro','uQuestion','uBtnA','uBtnB','uResponse','uTimeline','uNotes','uQuiz','uLetter','uMemories','uFinal','uSecret','pOpening','pLyrics','pPhotos','pWords','pFinale','wDoor','wMoods','wFlowers','wJoke','wCompliment','wHugMsg','wMessage','wHugs','wMemories','wLetter','wSign'];
+    const uploadFields = ['uSongFile','uMediaFile','pSongFile','pMediaFile','wVoiceFile','wMediaFile'];
+    let state = { template:'universe', step:1, media:{ uSong:'', uMedia:[], pSong:'', pMedia:[], wVoice:'', wMedia:[] } };
+    const stepMap = { recipient:1,sender:1,uHeadline:1,uIntro:1,uQuestion:1,uBtnA:1,uBtnB:1,uResponse:1,uTimeline:1,pOpening:1,wDoor:1,uNotes:2,uQuiz:2,uLetter:2,pLyrics:2,pWords:2,wMoods:2,wFlowers:2,wJoke:2,wCompliment:2,wHugMsg:2,wMessage:2,wHugs:2,uSongFile:3,uMediaFile:3,uMemories:3,pSongFile:3,pMediaFile:3,pPhotos:3,wVoiceFile:3,wMediaFile:3,wMemories:3,uFinal:4,uSecret:4,pFinale:4,wLetter:4,wSign:4 };
+    const stepCopy = [null,{title:'Start with the two names',desc:'We’ll build it slowly, scene by scene. The preview changes as you write.'},{title:'Write the heart of it',desc:'Notes, scenes and the words your person will actually read.'},{title:'Add photos, videos and songs',desc:'Free for now. Upload from your device and watch them appear in the preview.'},{title:'Finish the ending',desc:'Add the final moment, check the preview, then generate the link.'}];
+
+    const examples = {
+      universe:{ template:'universe', recipient:'Mia', sender:'Alex', uHeadline:'Hey, Mia.', uIntro:'I made a little something for you.\nBecause sometimes, just telling you I love you doesn’t feel like enough.\nTake your time. Tap slowly.', uQuestion:'Can I tell you something?', uBtnA:'Of course', uBtnB:'Tell me already', uResponse:'You are my favourite thing about being alive.', uTimeline:'Out of billions of people, millions of possibilities, and all the timelines that could have existed — I got to exist in the same one as you.', uNotes:'Your laugh | It fixes my worst days.\nYour kindness | You make ordinary rooms softer.\nYour courage | You keep going, even quietly.\nYour smile | My favourite notification.\nYour presence | Home feels closer with you.\nSimply you | That is the whole reason.', uQuiz:'What would I choose? | A million rupees | One more hour with you | A lifetime of pizza | Always. One more hour with you wins every time.\nWhat is my favourite thing about you? | Your smile | Your personality | Simply being you | All of them — because the answer is simply you.\nAm I lucky? | Yes | Obviously yes | Ridiculously yes | Correct. The quiz was rigged in your favour.', uLetter:'Dear Mia,\n\nSome people make ordinary days feel softer just by existing in them. Thank you for being my favourite part of so many little moments.\n\nWith love,\nAlex', uMemories:'First laugh | The day it started | A small moment that refused to stay small.\nRainy evening | Tea and stories | We talked until the rain gave up.\nPhoto booth | Too many smiles | Every frame looked like us.\nQuiet win | You believed in me | That belief still carries me.', uFinal:'Out of all the people in this world…\nOut of all the lives I could have lived…\nI’m so glad I got this one.\nBecause this one has you in it.', uSecret:'And that reason is you, Mia.' },
+      proposal:{ template:'proposal', recipient:'Mia', sender:'Alex', pOpening:'Press play, and watch our song become a film — one line at a time.', pSong:'', pLyrics:'I found a light in an ordinary day.\nEvery small moment started pointing to you.\nYour laugh turned rooms into sunlight.\nI kept saving the best words for later.\nIf forever had a beginning, it would look like this.\nStay till the end — I have something of my own to say.\nWill you be mine?', pPhotos:' | The first photo that made me pause\n | The laugh I never want to forget\n | Us, in our favourite light', pWords:'one line at a time\nstay till the end\nmy words begin', pFinale:'The song ends. My words begin.\n\nMia, every line was only trying to say one thing properly: I choose you, in every timeline, in every ordinary day, in every little forever.\n\nWill you be mine?\n\nWith love, Alex' },
+      world:{ template:'world', recipient:'Mia', sender:'Alex', wDoor:'Someone made a tiny world just for you, Mia.', wMoods:'Happy | Sunshine tea | Keep this smile, it suits you.\nSad | Warm cocoa | Bad days are allowed here. Sit a while.\nTired | Honey milk | Rest now. I am right here.', wFlowers:'Rose | Your laugh fixes my day.\nTulip | You make rooms kinder.\nDaisy | Your courage is quiet and real.\nLily | Your smile is my favourite notification.\nSunflower | You turn me toward the light.\nViolet | Simply being you is enough.', wJoke:'Biscuit practised his bow all morning. He fell over twice.', wCompliment:'Biscuit says you are officially the best part of this village.', wHugMsg:'Hug delivered by Biscuit, Head of Hugs.', wMessage:'Alex left this with Biscuit: you are loved, even on grey days.', wHugs:'This hug is always on standby.\nThe lamp stays on for you.\nRain outside, warmth inside.', wVoice:'', wMemories:' | First laugh | 2026 | The carriage where it all began.\n | Rainy evening | 2026 | Tea, stories, and no hurry.\n | Photo booth | 2026 | Too many smiles for one frame.\n | Quiet win | 2026 | You believed in me first.', wLetter:'Dear Mia,\n\nTonight’s only show is this letter: you are my favourite part of every little world. Thank you for walking through mine.\n\nWith love, Alex', wSign:'Mia, you are my favourite part of every little world.' }
+    };
+
+    function encodeState(data){ const bytes=new TextEncoder().encode(JSON.stringify(data)); let bin=''; bytes.forEach(b=>bin+=String.fromCharCode(b)); return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+    function decodeState(text){ const b64=text.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-text.length%4)%4); const bin=atob(b64); return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))); }
+    function readForm(){
+      const data={template:state.template}; fields.forEach(id=>data[id]=$(id).value.trim());
+      data.uSong=state.media.uSong; data.pSong=state.media.pSong; data.wVoice=state.media.wVoice;
+      data.uMemories=rows(data.uMemories).map((r,i)=>[r[0]||'',r[1]||'',r[2]||'',state.media.uMedia[i]||''].join(' | ')).join('\n');
+      const captions=lines(data.pPhotos); const pCount=Math.max(captions.length,state.media.pMedia.length);
+      data.pPhotos=Array.from({length:pCount},(_,i)=>`${state.media.pMedia[i]||''} | ${captions[i]||''}`).join('\n');
+      data.wMemories=rows(data.wMemories).map((r,i)=>[state.media.wMedia[i]||'',r[0]||'',r[1]||'',r[2]||''].join(' | ')).join('\n');
+      return data;
+    }
+    function applyData(data){ state.template=data.template||'universe'; fields.forEach(id=>{ if(data[id]!==undefined) $(id).value=data[id]; }); updateFormGroups(); renderCards(); renderPreview(); }
+    function val(data,key,fallback){ return esc(data[key]||fallback); }
+    function isVideo(url=''){ return /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(url); }
+    function mediaHtml(url,alt='Memory media'){ if(!url) return ''; return isVideo(url) ? `<video src="${esc(url)}" controls playsinline style="width:100%;height:100%;object-fit:cover;border-radius:16px"></video>` : `<img src="${esc(url)}" alt="${esc(alt)}" style="width:100%;height:100%;object-fit:cover;border-radius:16px">`; }
+
+    function universeHtml(data){
+      const recipient=val(data,'recipient','Your person'), sender=val(data,'sender','Your name');
+      const notes=rows(data.uNotes||'Note one | Your first note here\nNote two | Your second note here\nNote three | Your third note here\nNote four | Your fourth note here\nNote five | Your fifth note here\nNote six | Your sixth note here').slice(0,6);
+      const quiz=rows(data.uQuiz||'Your question? | Option one | Option two | Option three | Your response here').slice(0,3);
+      const memories=rows(data.uMemories||'Memory | Your memory title | Your memory text here').slice(0,6);
+      const labels=['A little universe','Before we begin','The same timeline','Little notes','A biased quiz','A letter','Memory stars','The final secret'];
+      return `<div class="tpl tpl-universe" data-template-root="universe">
+        <div class="u-top"><span class="kicker" data-u-label>${labels[0]}</span><span><button class="tpl-btn ghost" type="button" data-u-music>♪ Music</button> <button class="tpl-btn ghost" type="button" data-u-replay>↺</button></span></div>
+        <div class="progress"><span data-u-progress></span></div><div class="dots" data-u-dots>${labels.map(()=>'<i></i>').join('')}</div>
+        <section class="u-scene active"><p class="kicker">a little universe, made only for you</p><h3>${val(data,'uHeadline','Hey, '+recipient+'.')}</h3><p>${val(data,'uIntro','Your opening lines will appear here.').replace(/\n/g,'<br>')}</p><div class="scene-nav"><button class="tpl-btn rose" type="button" data-u-next>Come inside →</button></div></section>
+        <section class="u-scene"><p class="kicker">before we begin…</p><h3>${val(data,'uQuestion','Can I tell you something?')}</h3><p>It’s not big or dramatic. It’s just true.</p><div class="scene-nav"><button class="tpl-btn rose" type="button" data-u-answer>${val(data,'uBtnA','Of course')}</button><button class="tpl-btn ghost" type="button" data-u-answer>${val(data,'uBtnB','Tell me already')}</button></div><div class="output" data-u-response hidden>${val(data,'uResponse','Your response will appear here.')}</div><div class="scene-nav"><button class="tpl-btn ghost" type="button" data-u-back>← Back</button><button class="tpl-btn rose" type="button" data-u-next>There’s more →</button></div></section>
+        <section class="u-scene"><p class="kicker">the same timeline</p><h3>Out of billions of people…</h3><p>${val(data,'uTimeline','Your timeline text will appear here.')}</p><div class="sky-box" data-u-sky role="button" tabindex="0"><svg viewBox="0 0 360 220" width="100%" height="180" aria-hidden="true"><path class="heart-path" d="M180 190 C60 120 55 45 120 35 C155 30 178 55 180 78 C182 55 205 30 240 35 C305 45 300 120 180 190 Z"/></svg><div>✦ Tap the sky</div></div><div class="scene-nav"><button class="tpl-btn ghost" type="button" data-u-back>← Back</button><button class="tpl-btn rose" type="button" data-u-next>Now, little notes →</button></div></section>
+        <section class="u-scene"><p class="kicker">little notes, sealed with affection</p><h3>Things I adore about you</h3><p>Tap each note to open it.</p><div class="note-grid">${notes.map((n,i)=>`<button class="u-note" type="button" data-u-note><strong>${esc(n[0]||('Note '+(i+1)))}</strong><span>${esc(n[1]||'Your note here')}</span></button>`).join('')}</div><div class="output" data-u-note-count>0 of ${notes.length} notes opened</div><div class="scene-nav"><button class="tpl-btn ghost" type="button" data-u-back>← Back</button><button class="tpl-btn rose" type="button" data-u-next>Now, a little game →</button></div></section>
+        <section class="u-scene"><p class="kicker">a very serious, very biased quiz</p><h3>How well do you know how much I adore you?</h3><div data-u-quiz></div><div class="scene-nav"><button class="tpl-btn ghost" type="button" data-u-back>← Back</button><button class="tpl-btn rose" type="button" data-u-next>Read your letter →</button></div></section>
+        <section class="u-scene"><p class="kicker">for when words need paper</p><h3>A letter, from me to you</h3><button class="tpl-btn rose" type="button" data-u-open-letter>Open the letter ♡</button><div class="letter-paper" data-u-letter>${val(data,'uLetter','Your letter will appear here.')}</div><div class="scene-nav"><button class="tpl-btn ghost" type="button" data-u-back>← Back</button><button class="tpl-btn rose" type="button" data-u-next>Walk through our stars →</button></div></section>
+        <section class="u-scene"><p class="kicker">a little constellation</p><h3>Moments that make me smile</h3><p>Tap a star to open it.</p><div class="star-row">${memories.map((m,i)=>`<button class="star-btn" type="button" data-u-memory="${i}">✦</button>`).join('')}</div><div class="output" data-u-memory-output>Your memory will open here.</div><div class="scene-nav"><button class="tpl-btn ghost" type="button" data-u-back>← Back</button><button class="tpl-btn rose" type="button" data-u-next>One last thing… →</button></div></section>
+        <section class="u-scene"><p class="kicker">the final secret</p><h3>Hey, ${recipient}…</h3><div class="final-line" data-u-final>Press play and read slowly.</div><div class="scene-nav"><button class="tpl-btn rose" type="button" data-u-play-final>▶ Play these words slowly</button><button class="tpl-btn ghost" type="button" data-u-secret>One last little secret…</button><button class="tpl-btn ghost" type="button" data-u-wish>✦ Make a wish</button></div><div class="output" data-u-secret-box hidden>${val(data,'uSecret','Your final secret will appear here.')}</div><p>With love, ${sender}</p><div class="scene-nav"><button class="tpl-btn ghost" type="button" data-u-back>← Back</button><button class="tpl-btn rose" type="button" data-u-replay>↺ Replay this little universe</button></div></section>
+        ${data.uSong?`<audio data-u-audio src="${esc(data.uSong)}"></audio>`:''}
+        <script type="application/json" data-u-data>${JSON.stringify({labels,quiz,memories,finalLines:lines(data.uFinal||'Your final line will appear here.')}).replace(/</g,'\\u003c')}<\/script>
+      </div>`;
+    }
+    function wireUniverse(root){
+      const data=JSON.parse(root.querySelector('[data-u-data]').textContent); let scene=0, quizIndex=0;
+      const scenes=[...root.querySelectorAll('.u-scene')], label=root.querySelector('[data-u-label]'), prog=root.querySelector('[data-u-progress]'), dots=[...root.querySelectorAll('[data-u-dots] i')];
+      const goTo=n=>{ scene=Math.max(0,Math.min(scenes.length-1,n)); scenes.forEach((s,i)=>s.classList.toggle('active',i===scene)); label.textContent=data.labels[scene]; prog.style.width=((scene+1)/scenes.length*100)+'%'; dots.forEach((d,i)=>d.classList.toggle('on',i<=scene)); };
+      root.querySelectorAll('[data-u-next]').forEach(b=>b.addEventListener('click',()=>goTo(scene+1)));
+      root.querySelectorAll('[data-u-back]').forEach(b=>b.addEventListener('click',()=>goTo(scene-1)));
+      root.querySelectorAll('[data-u-replay]').forEach(b=>b.addEventListener('click',()=>goTo(0)));
+      root.querySelectorAll('[data-u-answer]').forEach(b=>b.addEventListener('click',()=>root.querySelector('[data-u-response]').hidden=false));
+      root.querySelector('[data-u-sky]')?.addEventListener('click',e=>e.currentTarget.classList.add('drawn'));
+      root.querySelectorAll('[data-u-note]').forEach(n=>n.addEventListener('click',()=>{ n.classList.toggle('open'); root.querySelector('[data-u-note-count]').textContent=`${root.querySelectorAll('[data-u-note].open').length} of ${root.querySelectorAll('[data-u-note]').length} notes opened`; }));
+      const renderQuiz=()=>{ const box=root.querySelector('[data-u-quiz]'); const q=data.quiz[quizIndex]; if(!q){ box.innerHTML='<div class="output">Perfect score, obviously. The quiz was rigged in your favour.</div>'; return; } box.innerHTML=`<p>Question ${quizIndex+1} of ${data.quiz.length}</p><h3 style="font-size:28px">${esc(q[0]||'Your question?')}</h3><div class="quiz-options">${[1,2,3].map(i=>`<button type="button" data-u-opt>${esc(q[i]||('Option '+i))}</button>`).join('')}</div><div class="output" data-u-quiz-response hidden>${esc(q[4]||'Your response here')}</div><div class="scene-nav"><button class="tpl-btn rose" type="button" data-u-quiz-next>Next question →</button></div>`; box.querySelectorAll('[data-u-opt]').forEach(b=>b.addEventListener('click',()=>box.querySelector('[data-u-quiz-response]').hidden=false)); box.querySelector('[data-u-quiz-next]').addEventListener('click',()=>{ quizIndex++; renderQuiz(); }); };
+      renderQuiz();
+      root.querySelector('[data-u-open-letter]')?.addEventListener('click',()=>root.querySelector('[data-u-letter]').classList.add('open'));
+      root.querySelectorAll('[data-u-memory]').forEach(b=>b.addEventListener('click',()=>{ const m=data.memories[Number(b.dataset.uMemory)]; root.querySelector('[data-u-memory-output]').innerHTML=`<strong>${esc(m[1]||m[0]||'Memory')}</strong><br>${esc(m[2]||'Your memory text here')}${m[3]?`<div style="height:170px;margin-top:10px">${mediaHtml(m[3],'Memory media')}</div>`:''}`; }));
+      let finalTimer=null;
+      root.querySelector('[data-u-play-final]')?.addEventListener('click',()=>{ let i=0; const out=root.querySelector('[data-u-final]'); clearInterval(finalTimer); out.textContent=data.finalLines[0]||''; finalTimer=setInterval(()=>{ i++; if(i>=data.finalLines.length){ clearInterval(finalTimer); return; } out.textContent=data.finalLines[i]; },1400); });
+      root.querySelector('[data-u-secret]')?.addEventListener('click',()=>root.querySelector('[data-u-secret-box]').hidden=false);
+      root.querySelector('[data-u-wish]')?.addEventListener('click',()=>{ root.querySelector('[data-u-secret-box]').hidden=false; root.querySelector('[data-u-secret-box]').textContent='Wish made. Somewhere, a star just agreed with you.'; });
+      root.querySelector('[data-u-music]')?.addEventListener('click',()=>{ const audio=root.querySelector('[data-u-audio]'); if(audio){ audio.paused?audio.play().catch(()=>{}):audio.pause(); return; } try{ const ctx=new (window.AudioContext||window.webkitAudioContext)(); [261.63,329.63,392].forEach((f,i)=>{ const o=ctx.createOscillator(),g=ctx.createGain(); o.frequency.value=f; o.type='sine'; g.gain.setValueAtTime(.0001,ctx.currentTime); g.gain.exponentialRampToValueAtTime(.08,ctx.currentTime+.05+i*.08); g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+1.6); o.connect(g).connect(ctx.destination); o.start(ctx.currentTime+i*.08); o.stop(ctx.currentTime+1.7); }); }catch(e){} });
+      goTo(0);
+    }
+
+    function proposalHtml(data){
+      const recipient=val(data,'recipient','Your person');
+      const cues=lines(data.pLyrics||'Your first line here\nYour second line here\nYour final line here');
+      const photos=rows(data.pPhotos||' | Your photo caption here');
+      const words=lines(data.pWords||'one line at a time');
+      return `<div class="tpl tpl-proposal" data-template-root="proposal">
+        <div class="p-opening" data-p-opening><p class="kicker">A lyric video · made only for you</p><h3>${recipient}</h3><p>${val(data,'pOpening','Press play, and watch our song become a film — one line at a time.')}</p><p>Sound on, if you can. Stay till the end — when the music stops, I have something of my own to say.</p><div class="scene-nav"><button class="tpl-btn rose" type="button" data-p-begin>▶ Play our song</button></div></div>
+        <div class="p-stage" data-p-stage><p class="kicker" data-p-sec>Our song</p><div class="p-photo" data-p-photo>Your photo will appear here</div><div class="p-lines"><div class="p-prev" data-p-prev></div><div class="p-cur" data-p-cur></div><div class="p-next" data-p-next></div></div><div class="p-words" data-p-words></div><div class="player"><div class="scene-nav" style="margin-top:0"><button class="tpl-btn rose" type="button" data-p-play>▶</button><button class="tpl-btn ghost" type="button" data-p-skip>Skip to the end →</button></div><input type="range" min="0" max="100" value="0" data-p-seek><div><span data-p-time>0:00</span> / <span data-p-total>0:00</span></div></div>${data.pSong?`<audio data-p-audio src="${esc(data.pSong)}"></audio>`:''}</div>
+        <div class="p-finale" data-p-finale><p class="kicker">The song ends · My words begin</p><h3>For ${recipient}</h3><div class="speech">${val(data,'pFinale','Your finale speech will appear here.')}</div><div class="scene-nav"><button class="tpl-btn rose" type="button" data-p-replay>↺ Play it again</button></div></div>
+        <script type="application/json" data-p-data>${JSON.stringify({cues,photos,words}).replace(/</g,'\\u003c')}<\/script>
+      </div>`;
+    }
+    function wireProposal(root){
+      const data=JSON.parse(root.querySelector('[data-p-data]').textContent); const audio=root.querySelector('[data-p-audio]');
+      let playing=false, startAt=0, offset=0, timer=null; const fallbackTotal=Math.max(12,data.cues.length*2.4);
+      const total=()=> audio && audio.duration ? audio.duration : fallbackTotal;
+      const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+      const showFinale=()=>{ root.querySelector('[data-p-stage]').classList.remove('active'); root.querySelector('[data-p-finale]').classList.add('active'); playing=false; clearInterval(timer); if(audio) audio.pause(); };
+      const renderAt=t=>{ const tot=total(); const idx=Math.min(data.cues.length-1,Math.max(0,Math.floor(t/tot*data.cues.length))); root.querySelector('[data-p-prev]').textContent=data.cues[idx-1]||''; root.querySelector('[data-p-cur]').textContent=data.cues[idx]||''; root.querySelector('[data-p-next]').textContent=data.cues[idx+1]||''; root.querySelector('[data-p-words]').textContent=data.words[idx%Math.max(1,data.words.length)]||''; const photo=data.photos[Math.min(data.photos.length-1,Math.floor(idx/Math.max(1,data.cues.length)*data.photos.length))]; const slot=root.querySelector('[data-p-photo]'); if(photo && photo[0]) slot.innerHTML=mediaHtml(photo[0],'Memory photo or video'); else slot.textContent=photo&&photo[1]?photo[1]:'Your photo or video will appear here'; root.querySelector('[data-p-seek]').value=tot?Math.round(t/tot*100):0; root.querySelector('[data-p-time]').textContent=fmt(t); root.querySelector('[data-p-total]').textContent=fmt(tot); if(t>=tot-.05) showFinale(); };
+      const tick=()=>{ const t=audio?audio.currentTime:(performance.now()-startAt)/1000+offset; renderAt(t); };
+      const play=()=>{ playing=true; root.querySelector('[data-p-play]').textContent='❚❚'; if(audio){ audio.play().catch(()=>{}); } else startAt=performance.now(); clearInterval(timer); timer=setInterval(tick,250); tick(); };
+      const pause=()=>{ playing=false; root.querySelector('[data-p-play]').textContent='▶'; if(audio) audio.pause(); else offset+=(performance.now()-startAt)/1000; clearInterval(timer); };
+      root.querySelector('[data-p-begin]').addEventListener('click',()=>{ root.querySelector('[data-p-opening]').style.display='none'; root.querySelector('[data-p-stage]').classList.add('active'); offset=0; if(audio) audio.currentTime=0; play(); });
+      root.querySelector('[data-p-play]').addEventListener('click',()=>playing?pause():play());
+      root.querySelector('[data-p-skip]').addEventListener('click',showFinale);
+      root.querySelector('[data-p-replay]').addEventListener('click',()=>{ root.querySelector('[data-p-finale]').classList.remove('active'); root.querySelector('[data-p-stage]').classList.add('active'); offset=0; if(audio) audio.currentTime=0; play(); });
+      root.querySelector('[data-p-seek]').addEventListener('input',e=>{ const t=total()*Number(e.target.value)/100; if(audio) audio.currentTime=t; else offset=t; renderAt(t); });
+      if(audio) audio.addEventListener('ended',showFinale);
+      renderAt(0);
+    }
+
+    function worldHtml(data){
+      const recipient=val(data,'recipient','Your person'), sender=val(data,'sender','Your name');
+      const moods=rows(data.wMoods||'Happy | Sunshine tea | Your café message here').slice(0,6);
+      const flowers=rows(data.wFlowers||'Rose | Your reason here').slice(0,6);
+      const memories=rows(data.wMemories||' | Your memory title | Date | Your caption here').slice(0,5);
+      return `<div class="tpl tpl-world" data-template-root="world">
+        <div class="w-door" data-w-door><p class="kicker">For ${recipient}</p><h3>${val(data,'wDoor','Someone made a tiny world just for you.')}</h3><div class="door-art" aria-hidden="true"></div><p>Biscuit the teddy is knocking from inside.</p><div class="scene-nav"><button class="tpl-btn rose" type="button" data-w-enter>Step inside the little world</button></div></div>
+        <div class="w-village" data-w-village>
+          <p class="kicker">Little World · for ${recipient}</p><h3 style="font-size:34px">Choose a stop</h3>
+          <div class="w-nav">${['Café','Flowers','Teddy','Rainy Room','Train','Theatre'].map((n,i)=>`<button type="button" data-w-nav="${i}" class="${i===0?'on':''}">${n}</button>`).join('')}</div>
+          <section class="w-scene active"><p class="kicker">Stop One · The Mood Café</p><h3 style="font-size:32px">A little café that brews feelings</h3><p>How are you feeling, ${recipient}?</p><div class="w-grid">${moods.map((m,i)=>`<button class="w-card" type="button" data-w-mood="${i}"><strong>${esc(m[0]||'Mood')}</strong><br>${esc(m[1]||'Drink')}</button>`).join('')}</div><div class="output" data-w-drink style="background:rgba(255,255,255,.65);border-color:rgba(23,19,33,.08)">Pick a mood — every drink comes with a message from ${sender}.</div></section>
+          <section class="w-scene"><p class="kicker">Stop Two · The Flower Shop</p><h3 style="font-size:32px">Every flower is a reason</h3><div class="w-grid">${flowers.map((f,i)=>`<button class="w-card" type="button" data-w-flower="${i}"><strong>${esc(f[0]||('Flower '+(i+1)))}</strong><br>Tap to unfold</button>`).join('')}</div><div class="output" data-w-flower-output style="background:rgba(255,255,255,.65);border-color:rgba(23,19,33,.08)">0 of ${flowers.length} reasons gathered</div><div class="scene-nav"><button class="tpl-btn rose" type="button" data-w-wrap>Wrap my bouquet</button></div></section>
+          <section class="w-scene"><p class="kicker">Stop Three · Teddy’s Garden</p><h3 style="font-size:32px">Meet Biscuit, the little teddy</h3><div class="teddy">🧸</div><div class="output" data-w-teddy style="background:rgba(255,255,255,.65);border-color:rgba(23,19,33,.08)">Biscuit says — Oh! You’re here! I practised my bow all morning.</div><div class="scene-nav"><button class="tpl-btn ghost" type="button" data-w-ted="joke">Tell me a joke</button><button class="tpl-btn ghost" type="button" data-w-ted="compliment">Compliment me</button><button class="tpl-btn ghost" type="button" data-w-ted="hug">Hug me</button><button class="tpl-btn ghost" type="button" data-w-ted="message">A message from ${sender}</button></div></section>
+          <section class="w-scene"><p class="kicker">Stop Four · The Rainy-Day Room</p><h3 style="font-size:32px">For grey days and heavy hearts</h3><div class="rain-box" data-w-rain><p>A warm lamp, a soft blanket, rain on the window — and a hug on standby.</p><div class="scene-nav"><button class="tpl-btn" type="button" data-w-lamp>Tap the lamp</button><button class="tpl-btn rose" type="button" data-w-hug>I need a hug</button></div><div class="output" data-w-hug-output>A voice note is kept safe here.</div>${data.wVoice?`<audio controls src="${esc(data.wVoice)}" style="width:100%;margin-top:10px"></audio>`:''}</div></section>
+          <section class="w-scene"><p class="kicker">Stop Five · The Memory Train</p><h3 style="font-size:32px">All aboard the Little Moments Line</h3><p>Tap a carriage to peek inside.</p><div class="train">${memories.map((m,i)=>`<button class="carriage" type="button" data-w-memory="${i}">${i+1}</button>`).join('')}</div><div class="output" data-w-memory-output style="background:rgba(255,255,255,.65);border-color:rgba(23,19,33,.08)">Good memories shouldn’t be rushed.</div></section>
+          <section class="w-scene"><p class="kicker">Final Stop · The Little Theatre</p><h3 style="font-size:32px">One last performance</h3><div class="curtains" data-w-curtains><div class="curtain-letter">${val(data,'wLetter','Your theatre letter will appear here.').replace(/\n/g,'<br>')}</div><div class="curtain left"></div><div class="curtain right"></div></div><div class="scene-nav"><button class="tpl-btn rose" type="button" data-w-open-curtains>Open the curtains</button><button class="tpl-btn ghost" type="button" data-w-finale>One last thing…</button></div><div class="output" data-w-sign hidden style="background:rgba(255,255,255,.65);border-color:rgba(23,19,33,.08)">🧸 ${val(data,'wSign','You are my favourite part of every little world.')}</div></section>
+        </div>
+        <div class="modal" data-w-modal><div class="modal-card"><div data-w-modal-photo></div><h3 data-w-modal-title style="font-size:24px"></h3><p data-w-modal-date></p><p data-w-modal-cap></p><button class="tpl-btn rose" type="button" data-w-modal-close>Back to the platform</button></div></div>
+        <script type="application/json" data-w-data>${JSON.stringify({moods,flowers,memories,hugs:lines(data.wHugs||'This hug is always on standby.'),ted:{joke:data.wJoke||'Biscuit practised his bow all morning.',compliment:data.wCompliment||'Biscuit says you are the best part of this village.',hug:data.wHugMsg||'Hug delivered.',message:data.wMessage||'A message is kept safe here.'}}).replace(/</g,'\\u003c')}<\/script>
+      </div>`;
+    }
+    function wireWorld(root){
+      const data=JSON.parse(root.querySelector('[data-w-data]').textContent);
+      root.querySelector('[data-w-enter]').addEventListener('click',()=>{ root.querySelector('[data-w-door]').style.display='none'; root.querySelector('[data-w-village]').classList.add('active'); });
+      const scenes=[...root.querySelectorAll('.w-scene')], nav=[...root.querySelectorAll('[data-w-nav]')];
+      nav.forEach(b=>b.addEventListener('click',()=>{ const i=Number(b.dataset.wNav); scenes.forEach((s,j)=>s.classList.toggle('active',j===i)); nav.forEach((n,j)=>n.classList.toggle('on',j===i)); }));
+      root.querySelectorAll('[data-w-mood]').forEach(b=>b.addEventListener('click',()=>{ const m=data.moods[Number(b.dataset.wMood)]; root.querySelector('[data-w-drink]').innerHTML=`<strong>${esc(m[1]||'Your drink')}</strong><br>${esc(m[2]||'Your café message here')}`; }));
+      const gathered=new Set();
+      root.querySelectorAll('[data-w-flower]').forEach(b=>b.addEventListener('click',()=>{ const i=Number(b.dataset.wFlower); gathered.has(i)?gathered.delete(i):gathered.add(i); b.classList.toggle('gathered',gathered.has(i)); const f=data.flowers[i]; root.querySelector('[data-w-flower-output]').innerHTML=`<strong>${esc(f[0]||'Flower')}</strong> — ${esc(f[1]||'Your reason here')}<br>${gathered.size} of ${data.flowers.length} reasons gathered`; }));
+      root.querySelector('[data-w-wrap]')?.addEventListener('click',()=>{ root.querySelector('[data-w-flower-output]').textContent=gathered.size?`Bouquet wrapped with ${gathered.size} reason${gathered.size>1?'s':''}.`:'Pick at least one flower first.'; });
+      root.querySelectorAll('[data-w-ted]').forEach(b=>b.addEventListener('click',()=>root.querySelector('[data-w-teddy]').textContent=data.ted[b.dataset.wTed]));
+      root.querySelector('[data-w-lamp]')?.addEventListener('click',()=>root.querySelector('[data-w-rain]').classList.toggle('lamp-on'));
+      let hugIndex=0; root.querySelector('[data-w-hug]')?.addEventListener('click',()=>{ root.querySelector('[data-w-hug-output]').textContent=data.hugs[hugIndex%data.hugs.length]; hugIndex++; });
+      root.querySelectorAll('[data-w-memory]').forEach(b=>b.addEventListener('click',()=>{ const m=data.memories[Number(b.dataset.wMemory)]; root.querySelector('[data-w-memory-output]').innerHTML=`<strong>${esc(m[1]||'Memory')}</strong> — ${esc(m[3]||'Your caption here')}`; const modal=root.querySelector('[data-w-modal]'); root.querySelector('[data-w-modal-photo]').innerHTML=m[0]?`<div style="height:180px">${mediaHtml(m[0],'Memory photo or video')}</div>`:'<div class="p-photo">Your photo or video here</div>'; root.querySelector('[data-w-modal-title]').textContent=m[1]||'Memory'; root.querySelector('[data-w-modal-date]').textContent=m[2]||''; root.querySelector('[data-w-modal-cap]').textContent=m[3]||''; modal.classList.add('open'); }));
+      root.querySelector('[data-w-modal-close]')?.addEventListener('click',()=>root.querySelector('[data-w-modal]').classList.remove('open'));
+      root.querySelector('[data-w-open-curtains]')?.addEventListener('click',()=>root.querySelector('[data-w-curtains]').classList.add('open'));
+      root.querySelector('[data-w-finale]')?.addEventListener('click',()=>root.querySelector('[data-w-sign]').hidden=false);
+    }
+
+    function renderTemplate(data){ if(data.template==='proposal') return proposalHtml(data); if(data.template==='world') return worldHtml(data); return universeHtml(data); }
+    function wireTemplate(scope){ scope.querySelectorAll('[data-template-root="universe"]').forEach(wireUniverse); scope.querySelectorAll('[data-template-root="proposal"]').forEach(wireProposal); scope.querySelectorAll('[data-template-root="world"]').forEach(wireWorld); }
+    function renderPreview(){ $('preview').innerHTML=renderTemplate(readForm()); wireTemplate($('preview')); }
+    function showStep(step){
+      state.step=Math.max(1,Math.min(4,step));
+      $('stepKicker').textContent=`Step ${state.step} of 4`;
+      $('stepTitle').textContent=stepCopy[state.step].title;
+      $('stepDesc').textContent=stepCopy[state.step].desc;
+      $('stepProgress').style.width=(state.step/4*100)+'%';
+      [...$('stepDots').children].forEach((d,i)=>d.classList.toggle('on',i<state.step));
+      [...fields,...uploadFields].forEach(id=>{ const el=$(id); if(!el) return; const label=el.closest('label'); if(label) label.style.display=(stepMap[id]===state.step)?'':'none'; });
+      document.querySelectorAll('#builderForm .row').forEach(row=>{ const labels=[...row.querySelectorAll('label')]; row.style.display=labels.some(l=>l.style.display!=='none')?'':'none'; });
+      document.querySelector('[data-final-step]').style.display=state.step===4?'':'none';
+      $('stepBack').disabled=state.step===1;
+      $('stepNext').textContent=state.step===4?'Preview ready':'Next step';
+      $('stepNext').disabled=state.step===4;
+    }
+    function updateFormGroups(){ ['universe','proposal','world'].forEach(id=>$('group-'+id).classList.toggle('active',state.template===id)); showStep(state.step||1); }
+    function openBuilder(id){
+      state.template=id; state.step=1;
+      const chosen=templates.find(t=>t.id===id);
+      document.body.classList.add('builder-page'); document.body.classList.remove('recipient-mode');
+      $('builderTitle').textContent=`Build your ${chosen.name} page`;
+      $('builderIntro').textContent=`A separate little builder for ${chosen.name}. Fill it step by step and watch the preview become yours.`;
+      updateFormGroups(); renderCards(); renderPreview(); window.scrollTo({top:0,behavior:'smooth'}); setTimeout(()=>$('recipient').focus(),350);
+    }
+    function renderCards(){
+      $('templateCards').innerHTML=templates.map(t=>`<article class="card template-card ${state.template===t.id?'active':''}" data-card="${t.id}"><div><div class="stage-frame">${renderTemplate(examples[t.id])}</div><div class="preview-hint">Scroll inside the preview to explore the full flow.</div></div><div class="template-info"><p class="kicker">${t.label}</p><h3>${t.name}<span class="selected-badge">Selected</span></h3><p>${t.desc}</p><div class="use-note"><strong>Use this when:</strong> ${t.useWhen.replace('Use this when ','')}</div><div class="flow">${t.flow.map((f,i)=>`<div><b>${i+1}</b><span>${f}</span></div>`).join('')}</div><div class="chips">${t.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div><button class="btn rose" type="button" data-use-template="${t.id}">Choose this template</button></div></article>`).join('');
+      wireTemplate($('templateCards'));
+      document.querySelectorAll('[data-use-template]').forEach(btn=>btn.addEventListener('click',()=>{ location.hash='#/build/'+btn.dataset.useTemplate; }));
+    }
+    async function generateLink(){
+      const data=readForm(); const main = state.template==='proposal' ? ['pLyrics','pFinale'] : state.template==='world' ? ['wLetter'] : ['uLetter'];
+      const missing=['recipient','sender',...main].find(id=>!data[id]);
+      if(missing){ showStep(stepMap[missing]||1); $('shareNotice').hidden=false; $('shareNotice').textContent='Add the real details first: recipient, your name, and the main message for this template.'; setTimeout(()=>$(missing).focus(),50); return ''; }
+      let url='';
+      try{
+        const res=await fetch('/api/pages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+        if(res.ok){ const out=await res.json(); url=`${location.origin}/p/${out.slug}`; try{ const tokens=JSON.parse(localStorage.getItem('momentpages_tokens')||'{}'); tokens[out.slug]=out.editToken; localStorage.setItem('momentpages_tokens',JSON.stringify(tokens)); }catch(e){} $('deleteBtn').hidden=false; $('deleteBtn').dataset.slug=out.slug; }
+      }catch(e){}
+      if(!url) url=`${location.origin}${location.pathname}#/view/${encodeState(data)}`;
+      $('shareLink').value=url; $('shareNotice').hidden=false; $('shareNotice').textContent='Link ready. Send it to your person.'; return url;
+    }
+    function fileToDataUrl(file){
+      return new Promise(resolve=>{
+        if(file.type.startsWith('image/')){
+          const img=new Image(); const url=URL.createObjectURL(file);
+          img.onload=()=>{ const scale=Math.min(1,1200/Math.max(img.width,img.height)); const canvas=document.createElement('canvas'); canvas.width=Math.round(img.width*scale); canvas.height=Math.round(img.height*scale); canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height); URL.revokeObjectURL(url); resolve(canvas.toDataURL('image/jpeg',.82)); };
+          img.onerror=()=>{ const reader=new FileReader(); reader.onload=()=>resolve(reader.result); reader.readAsDataURL(file); };
+          img.src=url;
+        } else { const reader=new FileReader(); reader.onload=()=>resolve(reader.result); reader.readAsDataURL(file); }
+      });
+    }
+    function setupUpload(id,key,statusId,multiple){
+      $(id).addEventListener('change',async e=>{
+        const files=[...e.target.files]; if(!files.length) return;
+        const urls=[]; for(const file of files) urls.push(await fileToDataUrl(file));
+        state.media[key]=multiple?urls:urls[0];
+        $(statusId).textContent=multiple?`${files.length} file${files.length>1?'s':''} added`:`Added: ${files[0].name}`;
+        renderPreview();
+      });
+    }
+    setupUpload('uSongFile','uSong','uSongStatus',false);
+    setupUpload('uMediaFile','uMedia','uMediaStatus',true);
+    setupUpload('pSongFile','pSong','pSongStatus',false);
+    setupUpload('pMediaFile','pMedia','pMediaStatus',true);
+    setupUpload('wVoiceFile','wVoice','wVoiceStatus',false);
+    setupUpload('wMediaFile','wMedia','wMediaStatus',true);
+    fields.forEach(id=>$(id).addEventListener('input',renderPreview));
+    $('generateBtn').addEventListener('click',generateLink);
+    $('copyBtn').addEventListener('click',async()=>{ const url=$('shareLink').value||await generateLink(); if(!url) return; try{ await navigator.clipboard.writeText(url); $('shareNotice').textContent='Copied. Send it to your person.'; }catch(e){ $('shareLink').select(); document.execCommand('copy'); } $('shareNotice').hidden=false; });
+    $('recipientBtn').addEventListener('click',async()=>{ const url=await generateLink(); if(url){ if(url.includes('/p/')) location.href=url; else { location.hash=url.split('#')[1]; route(); } } });
+    $('deleteBtn').addEventListener('click',async()=>{ const slug=$('deleteBtn').dataset.slug; if(!slug) return; let token=''; try{ token=(JSON.parse(localStorage.getItem('momentpages_tokens')||'{}'))[slug]||''; }catch(e){} const res=await fetch('/api/pages/'+slug,{method:'DELETE',headers:{'x-edit-token':token}}).catch(()=>null); if(res&&res.ok){ $('shareLink').value=''; $('deleteBtn').hidden=true; $('shareNotice').hidden=false; $('shareNotice').textContent='Page deleted. The link no longer works.'; } });
+    $('stepBack').addEventListener('click',()=>showStep(state.step-1));
+    $('stepNext').addEventListener('click',()=>showStep(state.step+1));
+    $('backToTemplates').addEventListener('click',()=>{ location.hash='#templates'; });
+    async function route(){
+      const slugMatch=location.pathname.match(/^\/p\/([a-z0-9-]+)$/);
+      if(slugMatch){
+        try{
+          const res=await fetch('/api/pages/'+slugMatch[1]);
+          if(res.ok){ const data=await res.json(); document.body.classList.add('recipient-mode'); document.body.classList.remove('builder-page'); applyData(data); $('preview').innerHTML=renderTemplate(data); wireTemplate($('preview')); return; }
+        }catch(e){}
+      }
+      const viewMatch=location.hash.match(/^#\/view\/(.+)$/);
+      if(viewMatch){ try{ const data=decodeState(viewMatch[1]); document.body.classList.add('recipient-mode'); document.body.classList.remove('builder-page'); applyData(data); $('preview').innerHTML=renderTemplate(data); wireTemplate($('preview')); return; }catch(e){ console.warn(e); } }
+      const buildMatch=location.hash.match(/^#\/build\/(universe|proposal|world)$/);
+      if(buildMatch){ openBuilder(buildMatch[1]); return; }
+      document.body.classList.remove('recipient-mode','builder-page');
+      const occasionTemplates={'/digital-love-letter':'universe','/proposal-website':'proposal','/christmas-gift-website':'world','/birthday-surprise-website':'universe','/anniversary-gift':'universe'};
+      if(occasionTemplates[location.pathname]) state.template=occasionTemplates[location.pathname];
+      updateFormGroups(); renderCards(); renderPreview();
+      if(location.hash==='#templates'||occasionTemplates[location.pathname]) setTimeout(()=>$('templates').scrollIntoView({behavior:'smooth'}),50);
+    }
+    window.addEventListener('hashchange',route); route();
+  </script>
+</body>
+</html>
